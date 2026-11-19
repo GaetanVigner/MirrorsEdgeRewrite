@@ -1,0 +1,7 @@
+# Your copy of the game and everything made from it
+/game
+/generated/default/
+/out/
+/tools/rexglue/
+codegen.log
+build*.log
