@@ -149,8 +149,8 @@ constexpr CharControl kChars[] = {
     {'6', XboxControl::kRs, Form::kAsBound},         // RightStickButton
     {'L', XboxControl::kLeftX, Form::kWholeStick},   // LeftStick: the stick that moves
     {'R', XboxControl::kRightX, Form::kWholeStick},  // RightStick: the stick that looks
-    {'H', XboxControl::kLeftX, Form::kAsBound},      // HorizontalStick
-    {'V', XboxControl::kLeftY, Form::kAsBound},      // VerticalStick
+    // H and V (HorizontalStick, VerticalStick) keep the game's art: a grey stick with its arrows, no Xbox mark, right
+    // for every pad (the sets have no glyph for a stick's both directions of one axis).
 };
 
 // The button font's pages and cells now (empty when the font is not loaded).
@@ -171,10 +171,14 @@ std::vector<any360::gfx::GlyphPage> ReadFont(uint32_t font) {
       const uint32_t u = U32(record), v = U32(record + 4), w = U32(record + 8), h = U32(record + 12);
       const uint32_t page = g_base[record + 16];
       if (!w || !h || page >= texture_count || u + w > by_index[page].width || v + h > by_index[page].height) continue;
-      // The sizes share cells on a page: each cell once.
+      // Smaller than the smallest button (16 texels): not a button's art (the third size's "6" is a text digit, alone
+      // on a page of its own).
+      if (w < 12 || h < 12) continue;
+      // The sizes share cells, and some characters share one cell (RightStickButton and RightStick both draw "RS",
+      // one texel apart in height): each cell once, the first character listed for it.
       auto& cells = pages[page].cells;
       bool seen = false;
-      for (const auto& cell : cells) seen |= cell.x == u && cell.y == v && cell.width == w && cell.height == h;
+      for (const auto& cell : cells) seen |= u < cell.x + cell.width && cell.x < u + w && v < cell.y + cell.height && cell.y < v + h;
       if (!seen) cells.push_back({u, v, w, h, 0, c.control, c.form});
     }
   }
