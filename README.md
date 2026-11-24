@@ -61,6 +61,8 @@ mirrorsedge.exe
 
 `--any360_gpu=false` draws the game through ReXGlue's GPU instead of `any360::gfx`; `--any360_sys_groups=none` puts the Xbox system calls back on ReXGlue's kernel. `--any360_gpu_occlusion_counts=true` counts the occlusion queries on the GPU (off for now: small models flicker with it).
 
+The pad prompts follow the controller in your hands: each button glyph of the game's prompt font (`UI_Fonts_XboxButtons`) is redrawn, sharp, from Any360's glyph sets for the pad you use (Xbox 360 and One, PlayStation 3 to 5, Switch, Steam Controller and Deck, keyboard) and for your bindings ([src/glyph_adapter.cpp](src/glyph_adapter.cpp); the sets are copied into `glyphs\` next to the executable by the build, and a release ships that folder too).
+
 `--any360_fps_overlay=true` draws Any360's frame counter over the top-left corner of the picture (frames per second, frame time and the slowest of the last half second, median and 10% / 1% lows of the last 512 frames, GPU time a frame): the same for every game on `any360::gfx`, off by default and free when off. The Any360Launcher's Video options switch it on. In game, Any360's keys: F2 shows or hides it, F5 saves a screenshot, F6 profiles every thread, F8 records a GPU capture (docs/GFX.md in Any360).
 
 ## Building
