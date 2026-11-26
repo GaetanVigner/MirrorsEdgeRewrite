@@ -69,13 +69,15 @@ def main():
         m = RUN.match(line)
         if m:
             variants.setdefault(m.group('variant'), []).append(m.group('log'))
-    data = {}
+    data, launches = {}, {}
     for v, logs in variants.items():
         print(f'{v}: {len(logs)} launches')
         allp = []
         for log in logs:
             p = periods(Path(a.logs) / log, a.start, a.end)
             allp += p
+            if p:
+                launches.setdefault(v, []).append({k: statistics.mean(x[k] for x in p) for k in KEYS})
             if p:
                 print(f'  {log}: {len(p)} periods, FPS {statistics.mean(x["fps"] for x in p):.1f}, '
                       f'median {statistics.mean(x["median"] for x in p):.2f} ms, 10% low {statistics.mean(x["p10"] for x in p):.1f}, '
@@ -93,7 +95,12 @@ def main():
     names = list(data)
     for other in names[1:]:
         zs = ', '.join(f'{k} z {ranks_z([x[k] for x in data[other]], [x[k] for x in data[names[0]]]):+.2f}' for k in KEYS)
-        print(f'{other} against {names[0]}: {zs}')
+        print(f'{other} against {names[0]}, periods (not independent: nested in launches): {zs}')
+        zs = ', '.join(f'{k} z {ranks_z([x[k] for x in launches[other]], [x[k] for x in launches[names[0]]]):+.2f}' for k in KEYS)
+        print(f'{other} against {names[0]}, launch means (the test to quote): {zs}')
+    for v in names:
+        print(f'{v}: slowest frame of a 5-s period, median {statistics.median(x["slowest"] for x in data[v]):.1f} ms, '
+              f'90th percentile {sorted(x["slowest"] for x in data[v])[int(0.9 * (len(data[v]) - 1))]:.1f} ms')
 
 
 if __name__ == '__main__':

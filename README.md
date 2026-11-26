@@ -4,23 +4,24 @@
 > [!IMPORTANT]
 > ## Benchmark: Any360 against ReXGlue
 >
-> Same build, same route (the first level, replayed from a recorded run), 5 launches on Any360 and 6 on ReXGlue,
-> alternating; frame times between the game's frame swaps, 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`,
-> AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 5070 Ti, 720p.
+> Same build, same route (the first level, replayed from a recorded run), 6 launches each, alternating; periods
+> 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`, AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 5070 Ti, 720p.
+> ReXGlue here means its GPU and kernel; the controller, the profile and saves (XAM) and the files stay on Any360,
+> which the replayed route needs.
 >
-> | | **Any360** | ReXGlue |
+> | Median of the launches (range) | **Any360** | ReXGlue |
 > |---|---:|---:|
-> | Average FPS | **30.0** | 30.0 |
-> | Median frame time | **33.3 ms** | 33.3 ms |
-> | 10% low | **29.3 FPS** | 28.9 FPS |
-> | 1% low | **28.7 FPS** | 27.5 FPS |
-> | Slowest frame | **35-36 ms** | 38-138 ms |
-> | Process private memory, mean (max) | 4,152 MB (**4,213**) | **3,828** MB (4,721) |
+> | Average FPS | **30.0** (26.1-30.0) | **30.0** (30.0-30.0) |
+> | Median frame time | **33.3 ms** (33.3-36.6) | **33.3 ms** (33.3-33.4) |
+> | 10% low | **29.3 FPS** (20.5-29.3) | 28.9 FPS (28.8-29.2) |
+> | 1% low | **28.8 FPS** (18.3-28.8) | 27.8 FPS (27.2-28.0) |
+> | Slowest frame of a 5-s period (median) | **35.0 ms** | 36.5 ms |
+> | Process private memory | **4.0-4.2 GB, flat** | 2.9 GB rising to 4.5 GB |
 >
-> Both hold the game's own 30 FPS, so the averages match; the stutter does not: every Any360 launch has a higher
-> 1% low than every ReXGlue launch (rank test z +7.7), and its slowest frames stay under 36 ms. ReXGlue's memory keeps
-> climbing through the level (3.0 to 4.7 GB) where Any360's stays flat after loading. Method, raw logs and scripts:
-> [docs/perf/2026-11-26-any360-vs-rexglue](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md).
+> Both hold the game's own 30 FPS. Five Any360 launches out of six have steadier frames than every ReXGlue launch,
+> but one stuttered for half a minute (frames up to 197 ms), so the lows are not a proven difference yet (rank test
+> on the launches z 1.9). ReXGlue's memory keeps climbing through the level where Any360's stays flat after loading.
+> Method, raw logs and scripts: [docs/perf/2026-11-26-any360-vs-rexglue](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md).
 <!-- benchmark:end -->
 
 **Mirror's Edge (Xbox 360, 2008), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the sixth title the toolkit runs, and the first on Unreal Engine 3, whose depth pre-pass, predicated tiling and shadow maps fixed renderer bugs every title shares.

@@ -1,0 +1,16 @@
+rexglue: 6 launches
+  mirrorsedge_366.log: 12 periods, FPS 29.9, median 33.35 ms, 10% low 28.9, 1% low 26.8, slowest 137.9 ms, private max 4618 MB
+  mirrorsedge_367.log: 12 periods, FPS 30.0, median 33.34 ms, 10% low 28.9, 1% low 27.4, slowest 92.7 ms, private max 4707 MB
+  mirrorsedge_370.log: 12 periods, FPS 30.0, median 33.35 ms, 10% low 29.0, 1% low 27.7, slowest 39.9 ms, private max 4721 MB
+  mirrorsedge_371.log: 12 periods, FPS 30.0, median 33.37 ms, 10% low 29.1, 1% low 27.8, slowest 128.2 ms, private max 4375 MB
+  mirrorsedge_374.log: 12 periods, FPS 30.0, median 33.32 ms, 10% low 28.9, 1% low 27.7, slowest 38.3 ms, private max 4630 MB
+  mirrorsedge_375.log: 12 periods, FPS 30.0, median 33.34 ms, 10% low 28.8, 1% low 27.5, slowest 38.3 ms, private max 4685 MB
+  periods 72: FPS mean 30.0 (median 30.0, min 29.4, max 30.0); median ms mean 33.3 (median 33.3, min 33.2, max 33.5); 10% low mean 28.9 (median 28.9, min 28.1, max 29.3); 1% low mean 27.5 (median 27.6, min 16.5, max 28.7); private MB mean 3827.8 (median 3806.0, min 2966.0, max 4721.0)
+any360: 5 launches
+  mirrorsedge_368.log: 6 periods, FPS 30.0, median 33.30 ms, 10% low 29.4, 1% low 28.8, slowest 35.7 ms, private max 4197 MB
+  mirrorsedge_369.log: 6 periods, FPS 30.0, median 33.38 ms, 10% low 29.3, 1% low 28.7, slowest 36.1 ms, private max 4201 MB
+  mirrorsedge_372.log: 6 periods, FPS 30.0, median 33.32 ms, 10% low 29.3, 1% low 28.8, slowest 35.2 ms, private max 4203 MB
+  mirrorsedge_373.log: 6 periods, FPS 30.0, median 33.36 ms, 10% low 29.3, 1% low 28.8, slowest 35.2 ms, private max 4203 MB
+  mirrorsedge_376.log: 6 periods, FPS 30.0, median 33.34 ms, 10% low 29.3, 1% low 28.7, slowest 35.7 ms, private max 4213 MB
+  periods 30: FPS mean 30.0 (median 30.0, min 30.0, max 30.0); median ms mean 33.3 (median 33.3, min 33.2, max 33.5); 10% low mean 29.3 (median 29.3, min 29.1, max 29.4); 1% low mean 28.7 (median 28.7, min 28.3, max 29.1); private MB mean 4152.1 (median 4141.5, min 4103.0, max 4213.0)
+any360 against rexglue: fps z +0.22, median z -0.80, p10 z +7.30, p1 z +7.73, slowest z -7.51, private z +3.00

@@ -72,11 +72,10 @@ void StartAny360GraphicsIfAsked() {
   if (!REXCVAR_GET(any360_gpu)) {
     any360::host::rexglue::WatchReferenceCapture(REXCVAR_GET(any360_reference_capture),
                                                  uint32_t(std::max(1, REXCVAR_GET(any360_reference_capture_frames))), log);
-    // The runtime's GPU, measured as the binding measures its own: the same profile and frame rate report.
-    if (!REXCVAR_GET(any360_gpu_profile).empty()) {
-      any360::host::rexglue::StartSampling(REXCVAR_GET(any360_gpu_profile));
-      any360::host::rexglue::ReportRuntimeFrames(log);
-    }
+    // The runtime's GPU, measured as the binding measures its own: the frame report always (a clock read a frame, as
+    // Any360's own report), the thread samples only with a profile file (they cost frames, so an A/B leaves them out).
+    any360::host::rexglue::ReportRuntimeFrames(log);
+    if (!REXCVAR_GET(any360_gpu_profile).empty()) any360::host::rexglue::StartSampling(REXCVAR_GET(any360_gpu_profile));
     return;
   }
   any360::host::rexglue::GraphicsOptions options;

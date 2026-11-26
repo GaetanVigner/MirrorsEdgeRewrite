@@ -1,18 +1,19 @@
+any360: 6 launches
+  mirrorsedge_378.log: dip 1% low 28 FPS, slowest 35.2 ms, 150 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_381.log: dip 1% low 29 FPS, slowest 35.0 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_382.log: dip 1% low 28 FPS, slowest 35.1 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_385.log: dip 1% low 28 FPS, slowest 35.7 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_386.log: dip 1% low 28 FPS, slowest 35.5 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_389.log: dip 1% low 6 FPS, slowest 196.9 ms, 85 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 22-30
+  steady (41 periods): FPS mean 29.7 (median 30.0, min 22.5), 10% low mean 28.4 (median 29.3, min 10.8), 1% low mean 27.8 (median 28.7, min 9.0); process private memory mean 4086 MB, max 4172 MB
+  dips (6): 1% low mean 24.6, slowest frame mean 62.2 ms, over 16.7 ms mean 139.8, texture loading mean 0.00 ms a frame
 rexglue: 6 launches
-  mirrorsedge_366.log: dip 1% low 16 FPS, slowest 137.9 ms, 147 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_367.log: dip 1% low 27 FPS, slowest 37.4 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_370.log: dip 1% low 27 FPS, slowest 39.2 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_371.log: dip 1% low 27 FPS, slowest 41.9 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_374.log: dip 1% low 27 FPS, slowest 37.4 ms, 150 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_375.log: dip 1% low 27 FPS, slowest 37.4 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  steady (84 periods): FPS mean 30.0 (median 30.0, min 29.8), 10% low mean 29.0 (median 29.0, min 28.5), 1% low mean 27.7 (median 27.7, min 26.5); process private memory mean 4046 MB, max 4999 MB
-  dips (6): 1% low mean 25.2, slowest frame mean 55.2 ms, over 16.7 ms mean 150.2, texture loading mean 0.00 ms a frame
-any360: 5 launches
-  mirrorsedge_368.log: dip 1% low 28 FPS, slowest 35.6 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_369.log: dip 1% low 28 FPS, slowest 35.8 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_372.log: dip 1% low 28 FPS, slowest 35.2 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_373.log: dip 1% low 29 FPS, slowest 35.1 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  mirrorsedge_376.log: dip 1% low 28 FPS, slowest 35.7 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
-  steady (35 periods): FPS mean 30.0 (median 30.0, min 30.0), 10% low mean 29.3 (median 29.3, min 29.1), 1% low mean 28.8 (median 28.8, min 28.5); process private memory mean 4144 MB, max 4213 MB
-  dips (5): 1% low mean 28.5, slowest frame mean 35.5 ms, over 16.7 ms mean 151.0, texture loading mean 0.00 ms a frame
-rexglue against any360: steady fps z -0.10, p10 z -7.34, p1 z -7.95; dips 1% low z -2.74, slowest z +2.74
+  mirrorsedge_379.log: dip 1% low 28 FPS, slowest 37.1 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_380.log: dip 1% low 26 FPS, slowest 59.4 ms, 149 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_383.log: dip 1% low 25 FPS, slowest 46.3 ms, 150 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_384.log: dip 1% low 25 FPS, slowest 46.1 ms, 150 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_387.log: dip 1% low 27 FPS, slowest 37.5 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  mirrorsedge_388.log: dip 1% low 27 FPS, slowest 37.2 ms, 151 over 16.7 ms, texture loading up to 0.00 ms a frame; steady FPS 30-30
+  steady (82 periods): FPS mean 30.0 (median 30.0, min 30.0), 10% low mean 28.9 (median 28.9, min 28.1), 1% low mean 27.8 (median 27.8, min 26.1); process private memory mean 3826 MB, max 4987 MB
+  dips (6): 1% low mean 26.2, slowest frame mean 43.9 ms, over 16.7 ms mean 150.3, texture loading mean 0.00 ms a frame
+any360 against rexglue: steady fps z -0.44, p10 z +6.39, p1 z +7.21; dips 1% low z +1.92, slowest z -1.92
