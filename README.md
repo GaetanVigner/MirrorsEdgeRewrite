@@ -2,25 +2,27 @@
 
 <!-- benchmark:begin -->
 > [!IMPORTANT]
-> ## Benchmark: Any360 against ReXGlue
+> ## Benchmark: Any360 against ReXGlue, uncapped
 >
-> Same build, same route (the first level, replayed from a recorded run), 6 launches each, alternating; periods
-> 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`, AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 5070 Ti, 720p.
-> ReXGlue here means its GPU and kernel; the controller, the profile and saves (XAM) and the files stay on Any360,
-> which the replayed route needs.
+> Same build, same route (the first level, replayed from a recorded run), every frame cap lifted on both (the game's
+> own 62 FPS limit with `--mirrorsedge_frame_rate=0`, the vblank and the vsync), 5 launches on Any360 and 6 on
+> ReXGlue, alternating; periods 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`, AMD Ryzen 7 7800X3D,
+> NVIDIA GeForce RTX 5070 Ti, 720p. ReXGlue here means its GPU and kernel; the controller, the profile and saves (XAM)
+> and the files stay on Any360, which the replayed route needs.
 >
-> | Median of the launches (range) | **Any360** | ReXGlue |
+> | Median of the launches (range) | Any360 | ReXGlue |
 > |---|---:|---:|
-> | Average FPS | **30.0** (26.1-30.0) | **30.0** (30.0-30.0) |
-> | Median frame time | **33.3 ms** (33.3-36.6) | **33.3 ms** (33.3-33.4) |
-> | 10% low | **29.3 FPS** (20.5-29.3) | 28.9 FPS (28.8-29.2) |
-> | 1% low | **28.8 FPS** (18.3-28.8) | 27.8 FPS (27.2-28.0) |
-> | Slowest frame of a 5-s period (median) | **35.0 ms** | 36.5 ms |
-> | Process private memory | **4.0-4.2 GB, flat** | 2.9 GB rising to 4.5 GB |
+> | Average FPS | 179 (177-209) | **205** (194-258) |
+> | Median frame time | 5.65 ms | **4.98 ms** |
+> | 10% low | 144 FPS | **170 FPS** |
+> | 1% low | 121 FPS (117-128) | **146 FPS** (138-173) |
+> | Slowest frame | 55 ms (24-66) | **23 ms** (21-26) |
+> | Process private memory, peak | **4.1 GB** | 13.3 GB |
 >
-> Both hold the game's own 30 FPS. Five Any360 launches out of six have steadier frames than every ReXGlue launch,
-> but one stuttered for half a minute (frames up to 197 ms), so the lows are not a proven difference yet (rank test
-> on the launches z 1.9). ReXGlue's memory keeps climbing through the level where Any360's stays flat after loading.
+> ReXGlue is faster today: every ReXGlue launch has a higher 1% low than every Any360 launch (rank test z 2.7), and
+> fewer long frames; the average leans the same way (not proven, z 1.6). Any360's own report names its limit: the
+> command processor's thread. Any360 holds 4.1 GB where ReXGlue's memory grows with every frame drawn (13.3 GB after
+> 100 s uncapped). At the game's usual caps (30 and 62 FPS) both hold the cap with lows that do not differ.
 > Method, raw logs and scripts: [docs/perf/2026-11-26-any360-vs-rexglue](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md).
 <!-- benchmark:end -->
 
@@ -83,7 +85,7 @@ Both bindings are on by default:
 mirrorsedge.exe
 ```
 
-`--any360_gpu=false` draws the game through ReXGlue's GPU instead of `any360::gfx`; `--any360_sys_groups=none` puts the Xbox system calls back on ReXGlue's kernel. `--any360_gpu_occlusion_counts=true` counts the occlusion queries on the GPU (off for now: small models flicker with it).
+`--any360_gpu=false` draws the game through ReXGlue's GPU instead of `any360::gfx`; `--any360_sys_groups=none` puts the Xbox system calls back on ReXGlue's kernel. `--any360_gpu_occlusion_counts=true` counts the occlusion queries on the GPU (off for now: small models flicker with it). `--mirrorsedge_frame_rate=0` lifts the game's own 62 FPS limit (Unreal Engine 3's frame smoothing; `N` caps it at N, the default keeps the game's), for benchmarks with `--any360_gpu_vblank_hz=1000` (or `--vsync=false` on ReXGlue's GPU).
 
 The pad prompts follow the controller in your hands: each button glyph of the game's prompt font (`UI_Fonts_XboxButtons`) is redrawn, sharp, from Any360's glyph sets for the pad you use (Xbox 360 and One, PlayStation 3 to 5, Switch, Steam Controller and Deck; the keyboard's keys once a bindings file names them, the Any360Launcher's controls page) and for your bindings ([src/glyph_adapter.cpp](src/glyph_adapter.cpp); the sets are copied into `glyphs\` next to the executable by the build, and a release ships that folder too).
 

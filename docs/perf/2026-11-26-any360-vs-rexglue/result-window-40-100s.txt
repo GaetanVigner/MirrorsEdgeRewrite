@@ -1,20 +1,19 @@
-any360: 6 launches
-  mirrorsedge_378.log: 6 periods, FPS 30.0, median 33.33 ms, 10% low 29.3, 1% low 28.7, slowest 35.5 ms, private max 4162 MB
-  mirrorsedge_381.log: 6 periods, FPS 30.0, median 33.30 ms, 10% low 29.2, 1% low 28.8, slowest 35.1 ms, private max 4152 MB
-  mirrorsedge_382.log: 6 periods, FPS 30.0, median 33.35 ms, 10% low 29.3, 1% low 28.8, slowest 35.1 ms, private max 4167 MB
-  mirrorsedge_385.log: 6 periods, FPS 30.0, median 33.36 ms, 10% low 29.2, 1% low 28.5, slowest 35.7 ms, private max 4163 MB
-  mirrorsedge_386.log: 6 periods, FPS 30.0, median 33.34 ms, 10% low 29.3, 1% low 28.8, slowest 35.5 ms, private max 4172 MB
-  mirrorsedge_389.log: 6 periods, FPS 26.1, median 36.63 ms, 10% low 20.5, 1% low 18.3, slowest 196.9 ms, private max 4157 MB
-  periods 36: FPS mean 29.3 (median 30.0, min 20.7, max 30.0); median ms mean 33.9 (median 33.3, min 33.2, max 42.3); 10% low mean 27.8 (median 29.3, min 10.8, max 29.4); 1% low mean 27.0 (median 28.7, min 5.5, max 29.0); private MB mean 4109.9 (median 4130.5, min 3995.0, max 4172.0)
 rexglue: 6 launches
-  mirrorsedge_379.log: 12 periods, FPS 30.0, median 33.32 ms, 10% low 29.0, 1% low 27.9, slowest 37.4 ms, private max 4425 MB
-  mirrorsedge_380.log: 12 periods, FPS 30.0, median 33.35 ms, 10% low 28.8, 1% low 27.5, slowest 59.4 ms, private max 4447 MB
-  mirrorsedge_383.log: 12 periods, FPS 30.0, median 33.30 ms, 10% low 28.8, 1% low 27.2, slowest 50.1 ms, private max 4483 MB
-  mirrorsedge_384.log: 12 periods, FPS 30.0, median 33.34 ms, 10% low 29.2, 1% low 27.8, slowest 60.8 ms, private max 4421 MB
-  mirrorsedge_387.log: 12 periods, FPS 30.0, median 33.37 ms, 10% low 28.8, 1% low 27.7, slowest 38.1 ms, private max 4470 MB
-  mirrorsedge_388.log: 12 periods, FPS 30.0, median 33.32 ms, 10% low 29.0, 1% low 28.0, slowest 38.0 ms, private max 4052 MB
-  periods 72: FPS mean 30.0 (median 30.0, min 30.0, max 30.0); median ms mean 33.3 (median 33.3, min 33.2, max 33.5); 10% low mean 28.9 (median 28.9, min 28.1, max 29.5); 1% low mean 27.7 (median 27.8, min 24.9, max 29.1); private MB mean 3644.9 (median 3596.5, min 2860.0, max 4483.0)
-rexglue against any360, periods (not independent: nested in launches): fps z +0.70, median z -1.50, p10 z -5.39, p1 z -6.25, slowest z +6.11, private z -5.31
-rexglue against any360, launch means (the test to quote): fps z +0.48, median z -0.80, p10 z -1.92, p1 z -1.92, slowest z +1.92, private z -2.88
-any360: slowest frame of a 5-s period, median 35.0 ms, 90th percentile 35.7 ms
-rexglue: slowest frame of a 5-s period, median 36.5 ms, 90th percentile 38.1 ms
+  mirrorsedge_401.log: 11 periods, FPS 210.6, median 4.83 ms, 10% low 174.7, 1% low 151.0, slowest 24.6 ms, private max 12251 MB
+  mirrorsedge_402.log: 9 periods, FPS 241.5, median 4.08 ms, 10% low 195.7, 1% low 150.6, slowest 22.9 ms, private max 13284 MB
+  mirrorsedge_405.log: 11 periods, FPS 194.1, median 5.25 ms, 10% low 160.5, 1% low 137.7, slowest 26.3 ms, private max 13389 MB
+  mirrorsedge_406.log: 8 periods, FPS 257.7, median 3.92 ms, 10% low 223.1, 1% low 172.8, slowest 21.8 ms, private max 12849 MB
+  mirrorsedge_409.log: 11 periods, FPS 195.7, median 5.21 ms, 10% low 162.4, 1% low 141.7, slowest 21.2 ms, private max 13487 MB
+  mirrorsedge_410.log: 11 periods, FPS 198.6, median 5.12 ms, 10% low 164.3, 1% low 141.5, slowest 23.6 ms, private max 13648 MB
+  periods 61: FPS mean 213.5 (median 204.5, min 144.5, max 319.4); median ms mean 4.8 (median 4.8, min 3.0, max 6.7); 10% low mean 177.5 (median 172.4, min 107.0, max 277.2); 1% low mean 148.0 (median 149.3, min 89.8, max 216.1); private MB mean 9659.2 (median 9686.0, min 5485.0, max 13648.0)
+any360: 5 launches
+  mirrorsedge_403.log: 6 periods, FPS 207.9, median 4.87 ms, 10% low 164.8, 1% low 126.1, slowest 57.9 ms, private max 4093 MB
+  mirrorsedge_404.log: 6 periods, FPS 177.0, median 5.76 ms, 10% low 141.0, 1% low 117.0, slowest 23.8 ms, private max 4096 MB
+  mirrorsedge_407.log: 6 periods, FPS 177.9, median 5.74 ms, 10% low 142.6, 1% low 118.7, slowest 25.1 ms, private max 4102 MB
+  mirrorsedge_408.log: 6 periods, FPS 178.8, median 5.65 ms, 10% low 144.4, 1% low 120.5, slowest 65.9 ms, private max 4095 MB
+  mirrorsedge_411.log: 6 periods, FPS 209.1, median 4.84 ms, 10% low 170.4, 1% low 127.6, slowest 55.4 ms, private max 4092 MB
+  periods 30: FPS mean 190.1 (median 172.3, min 137.7, max 287.9); median ms mean 5.4 (median 5.6, min 3.2, max 7.2); 10% low mean 152.6 (median 140.8, min 108.0, max 214.8); 1% low mean 122.0 (median 117.1, min 92.5, max 171.2); private MB mean 4034.4 (median 4034.5, min 3967.0, max 4102.0)
+any360 against rexglue, periods (not independent: nested in launches): fps z -2.33, median z +2.10, p10 z -2.88, p1 z -3.74, slowest z +3.17, private z -7.72
+any360 against rexglue, launch means (the test to quote): fps z -1.64, median z +1.64, p10 z -1.64, p1 z -2.74, slowest z +2.74, private z -2.74
+rexglue: slowest frame of a 5-s period, median 9.9 ms, 90th percentile 15.1 ms
+any360: slowest frame of a 5-s period, median 12.2 ms, 90th percentile 51.8 ms

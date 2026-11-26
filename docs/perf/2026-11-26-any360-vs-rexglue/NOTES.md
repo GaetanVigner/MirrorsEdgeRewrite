@@ -1,51 +1,59 @@
-# 2026-11-26: Mirror's Edge on Any360 against ReXGlue (route2 replay)
+# 2026-11-26: Mirror's Edge on Any360 against ReXGlue, uncapped (route2 replay)
 
 Build: MirrorsEdgeRewrite on Any360 `65dcfdb` (origin/main), ReXGlue v0.10.0 runtime of the same executable.
 Machine: AMD Ryzen 7 7800X3D (game on cores 0-7), NVIDIA GeForce RTX 5070 Ti (driver 610.88; ReXGlue's log names the
-same DXGI adapter), 32 GB, Windows 11. 720p, no host MSAA.
+same DXGI adapter), 32 GB, Windows 11. 720p, no host MSAA. Other sessions built on cores 8-15 meanwhile.
 
 ## Variants
 
-- **any360**: the defaults (`any360::sys`, all eight groups; `any360::gfx`, Vulkan).
+Every cap lifted the same way on both:
+- the game's own limit: `--mirrorsedge_frame_rate=0` (src/frame_rate.cpp: Unreal Engine 3's frame smoothing,
+  MaxSmoothedFrameRate 62, returned by the engine's max tick rate getter sub_8254F5E0, answered 0 = no limit; the
+  game's Coalesced.ini cannot be edited instead: the game checks it and any edit stops it at boot);
+- the vblank the title waits on and the present vsync: `--any360_gpu_vblank_hz=1000` (Any360) / `--vsync=false`
+  (ReXGlue).
+
+- **any360**: the defaults otherwise (`any360::sys`, all eight groups; `any360::gfx`, Vulkan).
 - **rexglue**: `--any360_gpu=false --any360_sys_groups=input,xam,files`: ReXGlue's GPU and kernel (threads, objects,
-  memory, audio). `input` carries the route's replay; `xam` and `files` stay on Any360 because the route continues
-  the owner's save, which ReXGlue's XAM does not find (with `input` or `input,files` only, every launch stopped at the
-  main menu: no level package opened).
-- Frame times: Any360's report (frame to frame of its presentation of the guest's swaps, periods with the
-  diagnostics off only) and, for ReXGlue's GPU, the runtime report of Any360 81b3a4b (VdSwap to VdSwap). Since
-  MirrorsEdgeRewrite's commit of this date the runtime report runs without `--any360_gpu_profile`: the thread sampler
-  it used to need ran all the time, where Any360's report leaves it out of the periods it counts.
+  memory, audio). `input` carries the replay; `xam` and `files` stay on Any360 because the route continues the
+  owner's save, which ReXGlue's XAM does not find (with `input` or `input,files` only, every launch stopped at the
+  main menu).
+- Frame times: Any360's report (periods with the diagnostics off) and the runtime GPU's report (VdSwap to VdSwap, Any360
+  81b3a4b; since this date it runs without `--any360_gpu_profile`, whose thread sampler would run in every period).
 - Every launch: `--any360_input_replay=F:\Mirrorsedge\routes\route2.a360input --any360_input_record_from=0`,
-  minimized, killed at 112 s (`me_run.ps1`, `me_batch.ps1`). Alternating, 6 launches a variant (`runs.txt`), all kept:
-  every Any360 launch on route by its draw counts, every ReXGlue launch by its memory curve (the level load at ~+30 s,
-  as in launches with the file log).
+  minimized, killed at 112 s (`me_run.ps1`, `me_batch.ps1`, `me_locked.ps1`). Alternating, 6 a variant
+  (`runs-all.txt`).
+- Uncapped, the game stays on route: Any360's draw counts a period match the 62 FPS launches' (5,7xx, 3,0xx, 2,5xx,
+  1,29x ...), 0 failed draws, the picture right (`shots/uncapped-85s.png`, the cutscene on the roof). Launch 400
+  fell off the route (other draw counts) and is left out: 5 Any360 launches, 6 ReXGlue (`runs.txt`). ReXGlue's are
+  checked by their memory curve only (no draw counts on its GPU).
 
 ## Results, periods 40-100 s after launch (`bench_window.py`, `result-window-40-100s.txt`)
 
-Medians of the six launches' means (range in brackets):
+Median of the launches' means (range):
 
-| | Any360 | ReXGlue |
-|---|---:|---:|
-| Average FPS | 30.0 (26.1-30.0) | 30.0 (30.0-30.0) |
-| Median frame time | 33.3 ms (33.3-36.6) | 33.3 ms (33.3-33.4) |
-| 10% low | 29.3 FPS (20.5-29.3) | 28.9 FPS (28.8-29.2) |
-| 1% low | 28.8 FPS (18.3-28.8) | 27.8 FPS (27.2-28.0) |
-| Slowest frame of a 5-s period, median of all periods | 35.0 ms | 36.5 ms |
-| Private memory in the window | 4.0-4.2 GB, flat | 2.9 GB rising to 4.4-4.5 GB (4.0-4.8 GB at 112 s) |
+| | Any360 | ReXGlue | rank test on launches (z) |
+|---|---:|---:|---:|
+| Average FPS | 179 (177-209) | 205 (194-258) | 1.6 |
+| Median frame time | 5.65 ms (4.84-5.76) | 4.98 ms (3.92-5.25) | 1.6 |
+| 10% low | 144 FPS (141-170) | 170 FPS (161-223) | 1.6 |
+| 1% low | 121 FPS (117-128) | 146 FPS (138-173) | 2.7 |
+| Slowest frame of the window | 55 ms (24-66) | 23 ms (21-26) | 2.7 |
+| Private memory, peak | **4.1 GB** (4.09-4.10) | 13.3 GB (12.3-13.6) | 2.7 |
 
-- Rank test on the launch means: 10% and 1% lows z 1.92, private memory z 2.88. The lows are **not** a proven
-  difference: five Any360 launches have a higher 1% low (28.5-28.8) than every ReXGlue launch (27.2-28.0), but launch
-  389 had stutter from ~60 to ~90 s (frames up to 197 ms, the command processor busy 100-120 ms a frame, no loading),
-  which no other launch of either variant shows. Not investigated.
-- Both hold the game's own 30 FPS: the averages are equal by construction.
-- ReXGlue's private memory keeps growing through the level; Any360's stays flat after loading.
-- Cross-check, Any360's `tools/frame_lows.py --after 40` (`result-frame_lows-after-40s.txt`): steady 1% low 27.8 both
-  (Any360's mean pulled down by launch 389; median 28.7 against 27.8), 10% low z +6.4 / 1% low z +7.2 over periods
-  (periods are nested in launches: the launch test above is the one to quote).
+- ReXGlue is faster uncapped: every ReXGlue launch has a higher 1% low than every Any360 launch (+21% at the
+  median), and fewer long frames (Any360: 50-66 ms frames in three launches of five). The average and the 10% low
+  lean the same way but are not proven (z 1.6).
+- Any360's report names the bottleneck in every period: "the command processor's thread bound".
+- Any360 holds 4.1 GB flat; ReXGlue's private memory grows with the frames drawn (5.5 GB at 40 s, 13.3 GB at 100 s
+  uncapped; 4.5 GB at 30 FPS, 7.5 GB at 62 FPS over the same route).
+- Cross-check, `tools/frame_lows.py --after 40` (`result-frame_lows-after-40s.txt`): steady 1% low 119 against 152
+  (median), z 4.8 over periods.
 
-## The first run, with the sampler on ReXGlue's side (`sampled-run/`)
+## Parity notes (capped, not the benchmark)
 
-5 Any360 and 6 ReXGlue launches with `--any360_gpu_profile` on both (launch 365, with frame screenshots, fell behind
-the route and is left out). Any360 1% low 28.7-28.8 against 26.8-27.8 (launch test z 2.74), but ReXGlue's thread
-sampler ran in every period it counted while Any360's report counts only periods without it: kept for the record,
-not quoted.
+- `capped-62fps/`: vblank and vsync lifted, the game's own 62 FPS limit kept, 2 + 2 launches: both at 61.8 FPS,
+  1% low 49 against 52 (not different), private memory 4.1 GB against up to 6.7 GB (7.5 GB at 112 s).
+- `capped-30fps/`: the defaults (the game at 30 FPS on a 60 Hz vblank), 6 + 6 launches: both at 30 FPS; lows not
+  different (one Any360 launch with half a minute of stutter); 4.0-4.2 GB against 4.5 GB.
+- `sampled-run/`: the first 30 FPS run, with ReXGlue's thread sampler running in every counted period: not quoted.

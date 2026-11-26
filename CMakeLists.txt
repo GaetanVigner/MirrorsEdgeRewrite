@@ -18,6 +18,7 @@ set(MIRRORSEDGE_SOURCES
     src/input_lock.cpp
     src/xdk_natives.cpp
     src/glyph_adapter.cpp
+    src/frame_rate.cpp
 )
 
 if(WIN32)

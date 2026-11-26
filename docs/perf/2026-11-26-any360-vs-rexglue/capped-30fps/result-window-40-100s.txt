@@ -1,0 +1,20 @@
+any360: 6 launches
+  mirrorsedge_378.log: 6 periods, FPS 30.0, median 33.33 ms, 10% low 29.3, 1% low 28.7, slowest 35.5 ms, private max 4162 MB
+  mirrorsedge_381.log: 6 periods, FPS 30.0, median 33.30 ms, 10% low 29.2, 1% low 28.8, slowest 35.1 ms, private max 4152 MB
+  mirrorsedge_382.log: 6 periods, FPS 30.0, median 33.35 ms, 10% low 29.3, 1% low 28.8, slowest 35.1 ms, private max 4167 MB
+  mirrorsedge_385.log: 6 periods, FPS 30.0, median 33.36 ms, 10% low 29.2, 1% low 28.5, slowest 35.7 ms, private max 4163 MB
+  mirrorsedge_386.log: 6 periods, FPS 30.0, median 33.34 ms, 10% low 29.3, 1% low 28.8, slowest 35.5 ms, private max 4172 MB
+  mirrorsedge_389.log: 6 periods, FPS 26.1, median 36.63 ms, 10% low 20.5, 1% low 18.3, slowest 196.9 ms, private max 4157 MB
+  periods 36: FPS mean 29.3 (median 30.0, min 20.7, max 30.0); median ms mean 33.9 (median 33.3, min 33.2, max 42.3); 10% low mean 27.8 (median 29.3, min 10.8, max 29.4); 1% low mean 27.0 (median 28.7, min 5.5, max 29.0); private MB mean 4109.9 (median 4130.5, min 3995.0, max 4172.0)
+rexglue: 6 launches
+  mirrorsedge_379.log: 12 periods, FPS 30.0, median 33.32 ms, 10% low 29.0, 1% low 27.9, slowest 37.4 ms, private max 4425 MB
+  mirrorsedge_380.log: 12 periods, FPS 30.0, median 33.35 ms, 10% low 28.8, 1% low 27.5, slowest 59.4 ms, private max 4447 MB
+  mirrorsedge_383.log: 12 periods, FPS 30.0, median 33.30 ms, 10% low 28.8, 1% low 27.2, slowest 50.1 ms, private max 4483 MB
+  mirrorsedge_384.log: 12 periods, FPS 30.0, median 33.34 ms, 10% low 29.2, 1% low 27.8, slowest 60.8 ms, private max 4421 MB
+  mirrorsedge_387.log: 12 periods, FPS 30.0, median 33.37 ms, 10% low 28.8, 1% low 27.7, slowest 38.1 ms, private max 4470 MB
+  mirrorsedge_388.log: 12 periods, FPS 30.0, median 33.32 ms, 10% low 29.0, 1% low 28.0, slowest 38.0 ms, private max 4052 MB
+  periods 72: FPS mean 30.0 (median 30.0, min 30.0, max 30.0); median ms mean 33.3 (median 33.3, min 33.2, max 33.5); 10% low mean 28.9 (median 28.9, min 28.1, max 29.5); 1% low mean 27.7 (median 27.8, min 24.9, max 29.1); private MB mean 3644.9 (median 3596.5, min 2860.0, max 4483.0)
+rexglue against any360, periods (not independent: nested in launches): fps z +0.70, median z -1.50, p10 z -5.39, p1 z -6.25, slowest z +6.11, private z -5.31
+rexglue against any360, launch means (the test to quote): fps z +0.48, median z -0.80, p10 z -1.92, p1 z -1.92, slowest z +1.92, private z -2.88
+any360: slowest frame of a 5-s period, median 35.0 ms, 90th percentile 35.7 ms
+rexglue: slowest frame of a 5-s period, median 36.5 ms, 90th percentile 38.1 ms

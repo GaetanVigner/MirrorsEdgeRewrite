@@ -1,0 +1,49 @@
+[2026-11-26 20:17:29.347] [info] [gpu] [t9080] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05)
+[2026-11-26 20:17:30.137] [info] [gpu] [t9080] Direct3D 12 device and OS features:
+* Max GPU virtual address bits per resource: 40
+* Non-zeroed heap creation: yes
+* Pixel-shader-specified stencil reference: no
+* Programmable sample positions: tier 2
+* Rasterizer-ordered views: yes
+* Resource binding: tier 3
+* Tiled resources: tier 4
+* Unaligned block-compressed textures: yes
+[2026-11-26 20:17:30.192] [info] [sys] [t9080] Guest memory arena mapped: virtual base 0x0000000100000000, physical base 0x0000000200000000
+[2026-11-26 20:17:30.232] [info] [core] [t9080] Function table initialized for module: code=82230000-82EC6BCC, image=82000000-83170000
+[2026-11-26 20:17:30.271] [info] [gpu] [t42508] Guest 2x MSAA render targets: host 2x MSAA
+[2026-11-26 20:17:30.424] [warning] [core] [t9080] SDL GameControllerDB: file 'gamecontrollerdb.txt' does not exist.
+[2026-11-26 20:17:30.424] [info] [core] [t9080] SDL input driver initialized successfully
+[2026-11-26 20:17:30.515] [info] [core] [t9080] Any360 system: XAM content at E:\Documents\mirrorsedge\B13EBABEBABEBABE\45410850, profile settings at E:\Documents\mirrorsedge\45410850\profile\User, profile User
+[2026-11-26 20:17:30.516] [info] [core] [t9080] Any360 system: input replay of 2325 changes (103.7 s) on the first controller from 0.0 s
+[2026-11-26 20:17:30.516] [info] [core] [t9080] Any360 system: keyboard and mouse layout: 26 settings (Any360's)
+[2026-11-26 20:17:30.516] [info] [core] [t9080] Any360 system: input, xam, files on any360::sys (2 variable imports)
+[2026-11-26 20:17:30.517] [info] [core] [t33756] Any360 system: input: None (keyboard and mouse) is player 1
+[2026-11-26 20:17:30.518] [info] [core] [t9080] Initializing shader storage for title 45410850...
+[2026-11-26 20:17:30.528] [info] [gpu] [t42508] Translated 527 shaders from the storage in 9 milliseconds
+[2026-11-26 20:17:30.584] [info] [gpu] [t42508] Created 819 graphics pipelines (not including reading the descriptions) from the storage in 55 milliseconds
+[2026-11-26 20:17:30.596] [info] [gpu] [t32828] SetInterruptCallback(82813F58, 4004B680)
+[2026-11-26 20:17:30.597] [info] [gpu] [t42508] gpu_cached_indirect_buffers on
+[2026-11-26 20:17:30.662] [info] [apu] [t32828] audio endpoint 'Haut-parleurs (Realtek(R) Audio)': 8 ch, 48000 Hz, format 0x8120; submitting 6 ch
+[2026-11-26 20:17:31.054] [info] [core] [t32828] Any360 d3d: the GPU wait step sleeps until the GPU moves (at most 2000 us)
+[2026-11-26 20:17:31.524] [info] [core] [t26952] Mirror's Edge glyphs: UI_Fonts_XboxButtons found: 24 cells on 2 pages
+[2026-11-26 20:17:35.632] [info] [core] [t40368] Any360: the runtime's GPU: 27.5 FPS (VdSwap calls); frame times: median 25.47 ms (39.3 FPS), 10% low 20.0 FPS, 1% low 15.2 FPS; slowest frame 439.0 ms, 137 over 16.7 ms; 1205 MB private
+[2026-11-26 20:17:40.656] [info] [core] [t40368] Any360: the runtime's GPU: 30.1 FPS (VdSwap calls); frame times: median 25.10 ms (39.8 FPS), 10% low 20.0 FPS, 1% low 19.7 FPS; slowest frame 51.8 ms, 151 over 16.7 ms; 1206 MB private
+[2026-11-26 20:17:45.331] [info] [core] [t40368] Any360 d3d: GPU wait steps in 10 s: 454656 (0 slept, 0 of them to the time-out)
+[2026-11-26 20:17:45.657] [info] [core] [t40368] Any360: the runtime's GPU: 52.0 FPS (VdSwap calls); frame times: median 24.85 ms (40.2 FPS), 10% low 20.0 FPS, 1% low 19.8 FPS; slowest frame 72.0 ms, 141 over 16.7 ms; 1769 MB private
+[2026-11-26 20:17:50.658] [info] [core] [t40368] Any360: the runtime's GPU: 500.1 FPS (VdSwap calls); frame times: median 1.57 ms (636.6 FPS), 10% low 322.7 FPS, 1% low 300.9 FPS; slowest frame 3.7 ms, 0 over 16.7 ms; 1982 MB private
+[2026-11-26 20:17:55.368] [info] [core] [t40368] Any360 d3d: GPU wait steps in 10 s: 284270592 (0 slept, 0 of them to the time-out)
+[2026-11-26 20:17:55.659] [info] [core] [t40368] Any360: the runtime's GPU: 481.7 FPS (VdSwap calls); frame times: median 1.58 ms (634.8 FPS), 10% low 320.0 FPS, 1% low 292.7 FPS; slowest frame 180.6 ms, 1 over 16.7 ms; 2188 MB private
+[2026-11-26 20:18:00.663] [info] [core] [t40368] Any360: the runtime's GPU: 310.1 FPS (VdSwap calls); frame times: median 1.84 ms (544.0 FPS), 10% low 279.0 FPS, 1% low 33.1 FPS; slowest frame 114.5 ms, 43 over 16.7 ms; 2798 MB private
+[2026-11-26 20:18:05.666] [info] [core] [t40368] Any360: the runtime's GPU: 138.9 FPS (VdSwap calls); frame times: median 7.46 ms (134.0 FPS), 10% low 108.7 FPS, 1% low 89.7 FPS; slowest frame 17.3 ms, 1 over 16.7 ms; 4566 MB private
+[2026-11-26 20:18:08.469] [info] [core] [t40368] Any360 d3d: GPU wait steps in 10 s: 98549760 (0 slept, 0 of them to the time-out)
+[2026-11-26 20:18:10.668] [info] [core] [t40368] Any360: the runtime's GPU: 174.5 FPS (VdSwap calls); frame times: median 5.66 ms (176.8 FPS), 10% low 135.6 FPS, 1% low 106.6 FPS; slowest frame 10.3 ms, 0 over 16.7 ms; 6187 MB private
+[2026-11-26 20:18:15.669] [info] [core] [t40368] Any360: the runtime's GPU: 227.0 FPS (VdSwap calls); frame times: median 4.24 ms (236.0 FPS), 10% low 177.5 FPS, 1% low 145.2 FPS; slowest frame 12.8 ms, 0 over 16.7 ms; 7593 MB private
+[2026-11-26 20:18:19.386] [info] [core] [t40368] Any360 d3d: GPU wait steps in 10 s: 299008 (0 slept, 0 of them to the time-out)
+[2026-11-26 20:18:20.671] [info] [core] [t40368] Any360: the runtime's GPU: 239.1 FPS (VdSwap calls); frame times: median 4.15 ms (241.2 FPS), 10% low 212.7 FPS, 1% low 157.9 FPS; slowest frame 22.9 ms, 1 over 16.7 ms; 8670 MB private
+[2026-11-26 20:18:25.674] [info] [core] [t40368] Any360: the runtime's GPU: 221.6 FPS (VdSwap calls); frame times: median 4.27 ms (234.0 FPS), 10% low 178.0 FPS, 1% low 147.9 FPS; slowest frame 8.4 ms, 0 over 16.7 ms; 9611 MB private
+[2026-11-26 20:18:30.676] [info] [core] [t40368] Any360: the runtime's GPU: 276.1 FPS (VdSwap calls); frame times: median 3.54 ms (282.4 FPS), 10% low 235.9 FPS, 1% low 181.4 FPS; slowest frame 5.9 ms, 0 over 16.7 ms; 10346 MB private
+[2026-11-26 20:18:30.827] [info] [core] [t40368] Any360 d3d: GPU wait steps in 10 s: 28672 (0 slept, 0 of them to the time-out)
+[2026-11-26 20:18:35.678] [info] [core] [t40368] Any360: the runtime's GPU: 278.5 FPS (VdSwap calls); frame times: median 3.42 ms (292.5 FPS), 10% low 223.2 FPS, 1% low 175.2 FPS; slowest frame 14.3 ms, 0 over 16.7 ms; 10938 MB private
+[2026-11-26 20:18:40.682] [info] [core] [t40368] Any360: the runtime's GPU: 298.2 FPS (VdSwap calls); frame times: median 3.02 ms (330.7 FPS), 10% low 219.6 FPS, 1% low 147.2 FPS; slowest frame 15.1 ms, 0 over 16.7 ms; 11524 MB private
+[2026-11-26 20:18:45.685] [info] [core] [t40368] Any360: the runtime's GPU: 227.2 FPS (VdSwap calls); frame times: median 4.22 ms (237.1 FPS), 10% low 184.1 FPS, 1% low 143.0 FPS; slowest frame 7.7 ms, 0 over 16.7 ms; 12369 MB private
+[2026-11-26 20:18:50.690] [info] [core] [t40368] Any360: the runtime's GPU: 231.4 FPS (VdSwap calls); frame times: median 4.23 ms (236.2 FPS), 10% low 194.8 FPS, 1% low 150.8 FPS; slowest frame 8.0 ms, 0 over 16.7 ms; 13284 MB private
