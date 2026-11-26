@@ -1,6 +1,6 @@
 # Mirror's Edge: roadmap
 
-Generated on 2026-11-23 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-11-26 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
@@ -42,7 +42,7 @@ No library range is named yet for this title (titles/mirrorsedge/modules.json in
 
 ## 5. Game code as portable C++
 
-53,832 of 53,832 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+53,831 of 53,832 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@ No library range is named yet for this title (titles/mirrorsedge/modules.json in
 | code 825xxxxx | 3,842 | 259,962 | 0 | 0 |
 | code 822xxxxx | 3,816 | 210,738 | 0 | 0 |
 | code 824xxxxx | 3,452 | 260,875 | 0 | 0 |
-| code 827xxxxx | 3,203 | 259,368 | 0 | 0 |
+| code 827xxxxx | 3,202 | 259,323 | 1 | 0 |
 | code 82Axxxxx | 3,019 | 260,181 | 0 | 0 |
 | code 82Bxxxxx | 2,764 | 268,405 | 0 | 0 |
 | code 82Cxxxxx | 2,525 | 262,367 | 0 | 0 |

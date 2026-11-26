@@ -22661,7 +22661,7 @@ address,module,kind,instructions,state,handler,file
 827FF1B0,code 827xxxxx,game,74,recompiled,,
 827FF2D8,code 827xxxxx,game,140,recompiled,,
 827FF508,code 827xxxxx,game,49,recompiled,,
-827FF5D0,code 827xxxxx,game,45,recompiled,,
+827FF5D0,code 827xxxxx,game,45,native,D3dGpuWaitStep,xdk_natives.cpp
 827FF6A8,code 827xxxxx,game,96,recompiled,,
 827FF828,code 827xxxxx,game,58,recompiled,,
 827FF910,code 827xxxxx,game,21,recompiled,,

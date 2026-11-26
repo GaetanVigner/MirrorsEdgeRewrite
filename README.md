@@ -1,5 +1,28 @@
 # Mirror's Edge Rewrite
 
+<!-- benchmark:begin -->
+> [!IMPORTANT]
+> ## Benchmark: Any360 against ReXGlue
+>
+> Same build, same route (the first level, replayed from a recorded run), 5 launches on Any360 and 6 on ReXGlue,
+> alternating; frame times between the game's frame swaps, 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`,
+> AMD Ryzen 7 7800X3D, NVIDIA GeForce RTX 5070 Ti, 720p.
+>
+> | | **Any360** | ReXGlue |
+> |---|---:|---:|
+> | Average FPS | **30.0** | 30.0 |
+> | Median frame time | **33.3 ms** | 33.3 ms |
+> | 10% low | **29.3 FPS** | 28.9 FPS |
+> | 1% low | **28.7 FPS** | 27.5 FPS |
+> | Slowest frame | **35-36 ms** | 38-138 ms |
+> | Process private memory, mean (max) | 4,152 MB (**4,213**) | **3,828** MB (4,721) |
+>
+> Both hold the game's own 30 FPS, so the averages match; the stutter does not: every Any360 launch has a higher
+> 1% low than every ReXGlue launch (rank test z +7.7), and its slowest frames stay under 36 ms. ReXGlue's memory keeps
+> climbing through the level (3.0 to 4.7 GB) where Any360's stays flat after loading. Method, raw logs and scripts:
+> [docs/perf/2026-11-26-any360-vs-rexglue](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md).
+<!-- benchmark:end -->
+
 **Mirror's Edge (Xbox 360, 2008), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the sixth title the toolkit runs, and the first on Unreal Engine 3, whose depth pre-pass, predicated tiling and shadow maps fixed renderer bugs every title shares.
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA disc, title 45410850); the recompiled C++ is generated on your machine from your disc's `default.xex`.
@@ -14,9 +37,9 @@
 | **System calls** | 275 of 275 on `any360::sys` |
 | **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 53,832 functions rewritten in C++ (0%) |
+| **Game code** | 1 of 53,832 functions rewritten in C++ (0.00%) |
 
-Updated 2026-11-23. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-11-26. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ## What this is
