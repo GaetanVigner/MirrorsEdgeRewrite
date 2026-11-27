@@ -1,6 +1,6 @@
 # Mirror's Edge: rewrite progress
 
-Generated on 2026-11-26 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -11,9 +11,9 @@ Generated on 2026-11-26 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 275 | 275 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel): the 272 system calls the title imports are all native |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 283 | 323 | 88% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 1 | 53,832 | 0.00% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 0 | 0 | 0% | replaced as units, not decompiled |
-| Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
+| Game functions rewritten in C++ | 0 | 42,997 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 1 | 6,004 | 0.02% | replaced as units, not decompiled |
+| Middleware functions (third-party physics, AI, scripting, video) | - | 4,831 | - | kept recompiled or relinked from the vendor's library, not rewritten |
 | Instructions of rewritten functions | 45 | 3,276,176 | 0.00% | PowerPC instructions of the original |
 
 ## System calls
@@ -337,25 +337,32 @@ Every function of the executable by module (named address ranges; the rest by 1 
 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
-| code 82Bxxxxx | game | 2,764 | 268,405 | 0 | 0 | 2,764 | 0% |
-| code 82Cxxxxx | game | 2,525 | 262,367 | 0 | 0 | 2,525 | 0% |
-| code 82Dxxxxx | game | 1,987 | 261,125 | 0 | 0 | 1,987 | 0% |
+| XDK D3DX and XGraphics (shader compiler) | library | 4,134 | 501,612 | 0 | 0 | 4,134 | 0% |
+| PhysX (NVIDIA physics) | middleware | 4,831 | 462,575 | 0 | 0 | 4,831 | 0% |
 | code 824xxxxx | game | 3,452 | 260,875 | 0 | 0 | 3,452 | 0% |
-| code 82Axxxxx | game | 3,019 | 260,181 | 0 | 0 | 3,019 | 0% |
 | code 825xxxxx | game | 3,842 | 259,962 | 0 | 0 | 3,842 | 0% |
 | code 826xxxxx | game | 4,122 | 259,913 | 0 | 0 | 4,122 | 0% |
 | code 823xxxxx | game | 4,236 | 259,859 | 0 | 0 | 4,236 | 0% |
-| code 827xxxxx | game | 3,203 | 259,368 | 1 | 0 | 3,202 | 0.03% |
-| code 828xxxxx | game | 6,085 | 258,402 | 0 | 0 | 6,085 | 0% |
-| code 829xxxxx | game | 9,030 | 257,772 | 0 | 0 | 9,030 | 0% |
+| code 827xxxxx | game | 3,185 | 257,976 | 0 | 0 | 3,185 | 0% |
+| code 829xxxxx | game | 8,454 | 228,343 | 0 | 0 | 8,454 | 0% |
 | code 822xxxxx | game | 3,816 | 210,738 | 0 | 0 | 3,816 | 0% |
-| code 82Exxxxx | game | 5,751 | 197,209 | 0 | 0 | 5,751 | 0% |
+| code 828xxxxx | game | 5,234 | 206,296 | 0 | 0 | 5,234 | 0% |
+| code 82Axxxxx | game | 1,545 | 106,729 | 0 | 0 | 1,545 | 0% |
+| code 82Exxxxx | game | 4,670 | 96,743 | 0 | 0 | 4,670 | 0% |
+| XDK D3D runtime | library | 538 | 34,277 | 1 | 0 | 537 | 0.2% |
+| code 82Dxxxxx | game | 142 | 31,471 | 0 | 0 | 142 | 0% |
+| C runtime (CRT) | library | 389 | 21,853 | 0 | 0 | 389 | 0% |
+| code 82Bxxxxx | game | 299 | 21,802 | 0 | 0 | 299 | 0% |
+| XDK Xbox Live and voice (XOnline, XHV) | library | 333 | 20,808 | 0 | 0 | 333 | 0% |
+| XDK audio (XAudio, XMA) | library | 331 | 19,221 | 0 | 0 | 331 | 0% |
+| XAPI (Win32 layer over the kernel and XAM) | library | 195 | 8,410 | 0 | 0 | 195 | 0% |
+| libpng 1.0.5 and zlib 1.1.4 | library | 84 | 6,713 | 0 | 0 | 84 | 0% |
 
 <details><summary>The 1 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
-| `827FF5D0` | code 827xxxxx | 45 | `D3dGpuWaitStep` | xdk_natives.cpp |
+| `827FF5D0` | XDK D3D runtime | 45 | `D3dGpuWaitStep` | xdk_natives.cpp |
 
 </details>
 

@@ -1,6 +1,6 @@
 {
  "title": "Mirror's Edge",
- "date": "2026-11-26",
+ "date": "2026-11-27",
  "system_calls": {
   "total": 275,
   "any360": 275,
@@ -18,21 +18,21 @@
   "total": 53832,
   "native": 1,
   "verified": 0,
-  "library": 0,
-  "middleware": 0,
-  "recompiled": 53831
+  "library": 6003,
+  "middleware": 4831,
+  "recompiled": 42997
  },
  "game_functions": {
-  "total": 53832,
-  "native": 1,
+  "total": 42997,
+  "native": 0,
   "verified": 0
  },
  "instructions": {
   "total": 3276176,
   "native": 45,
   "verified": 0,
-  "library": 0,
-  "middleware": 0,
-  "recompiled": 3276131
+  "library": 612849,
+  "middleware": 462575,
+  "recompiled": 2200707
  }
 }
