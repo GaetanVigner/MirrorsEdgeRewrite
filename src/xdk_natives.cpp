@@ -1,11 +1,77 @@
-// Functions of the XDK's libraries done by Any360's host code (any360/host/xdk_natives.h) instead of their
-// recompiled code. Each binding keeps the function's own code as its fallback; --any360_xdk_natives=false runs the
-// functions' own code alone.
+// Functions of the XDK's libraries done by Any360's host code (any360/host/xdk_natives.h, any360/host/d3d_draw.h)
+// instead of their recompiled code. Each binding keeps the function's own code as its fallback;
+// --any360_xdk_natives=false runs the functions' own code alone. The addresses are Mirror's Edge's builds of the
+// functions (titles/mirrorsedge/modules.json in Any360: each sits in a library range).
+#include <bit>
+#include <cstring>
+
+#include "any360/host/d3d_cases.h"
+#include "any360/host/d3d_draw.h"
+#include "any360/host/d3d_selftest.h"
 #include "any360/host/xdk_natives.h"
+
+// The guest function at `address` runs Any360's D3D handler `handler` (any360::host::rexglue::d3d_draw), with its
+// own code as the fallback.
+#define MIRRORSEDGE_BIND_D3D(address, handler)                                                              \
+  extern "C" void __imp__sub_##address(PPCContext& __restrict ctx, uint8_t* base);                         \
+  extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base) {                               \
+    ::any360::host::rexglue::d3d_draw::handler(ctx, base, &__imp__sub_##address);                          \
+  }
 
 // The D3D runtime's GPU wait step (eight db16cyc pauses, then the device's stop flag at 10941, the ring's read
 // pointer through 10896, the hang check through sub_82819318 after 5000 ms): its callers in the runtime (the
 // ring-space wait sub_82813C40 among them) loop on it while the GPU has not passed a ring position or written a
 // fence. On the console the pauses give the hardware thread's time away; recompiled they are nothing and the loop
 // spins a processor. With the graphics on Any360 it sleeps until the GPU moves on instead (any360_d3d_wait_sleep).
-ANY360_XDK_BIND(827FF5D0, D3dGpuWaitStep)
+// r3: a structure whose first word is the device. The D3D self-test (any360_d3d_selftest, Any360's docs/D3D.md: the D3D
+// functions bound below, both ways on generated inputs) starts from here.
+extern "C" void __imp__sub_827FF5D0(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_827FF5D0(PPCContext& __restrict ctx, uint8_t* base) {
+  uint32_t device;
+  std::memcpy(&device, base + ctx.r3.u32, 4);
+  ::any360::host::rexglue::d3d::SawDevice(ctx, base, std::byteswap(device));
+  ::any360::host::rexglue::xdk::D3dGpuWaitStep(ctx, base, &__imp__sub_827FF5D0);
+}
+
+// The C runtime.
+ANY360_XDK_BIND(829E3C48, CrtCopyForward)
+ANY360_XDK_BIND(829E55B0, CrtMemset)
+ANY360_XDK_BIND(829E3F18, CrtWcscpy)
+ANY360_XDK_BIND(829E3F38, CrtWcslen)
+ANY360_XDK_BIND(829E5DD0, CrtWcscmp)
+ANY360_XDK_BIND(829E8940, CrtWcsncpy)
+ANY360_XDK_BIND(829E6738, CrtStrncpy)
+ANY360_XDK_BIND(829E7000, CrtStrstr)
+ANY360_XDK_BIND(829F40C0, CrtStrrchr)
+ANY360_XDK_BIND(829E7E60, CrtStrncmp)
+ANY360_XDK_BIND(829E9650, CrtStricmp)
+ANY360_XDK_BIND(829F4F48, CrtMbtowc)
+ANY360_XDK_BIND(829E8DD8, CrtIsnan)
+ANY360_XDK_BIND(829EE070, CrtGetExp)
+
+// The D3D runtime: resources' type and reference counts, the format block table, the shaders' link.
+ANY360_XDK_BIND(827FEC40, D3dState<::any360::host::rexglue::xdk::d3d_state::ResourceType>)
+ANY360_XDK_BIND(828106A0, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
+MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
+MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
+MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
+
+// The function D3DResource_Release calls on a resource whose count reached 0.
+extern "C" void sub_827FE408(PPCContext& __restrict ctx, uint8_t* base);
+[[maybe_unused]] static const bool kDestroyResourceSet =
+    (::any360::host::rexglue::d3d_draw::g_runtime.destroy_resource = &sub_827FE408, true);
+
+extern "C" void __imp__sub_827FEC40(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_828106A0(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_827FEAE0(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_827FEB58(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_82816A00(PPCContext& __restrict ctx, uint8_t* base);
+namespace {
+namespace xs = any360::host::rexglue::xdk::d3d_state;
+namespace cs = any360::host::rexglue::d3d::state;
+}  // namespace
+ANY360_D3D_CASE(resource_type, "D3DResource GetType", __imp__sub_827FEC40, State<xs::ResourceType, cs::ResourceTypes>);
+ANY360_D3D_CASE(format_block, "Format block", __imp__sub_828106A0, State<xs::FormatBlock, cs::FormatBlocks>);
+ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_827FEAE0, state::ResourceRefCountCase<false>);
+ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_827FEB58, state::ResourceRefCountCase<true>);
+ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00, state::ShaderLink);
