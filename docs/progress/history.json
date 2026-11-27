@@ -85,5 +85,34 @@
    "native": 0,
    "verified": 0
   }
+ },
+ {
+  "date": "2026-11-28",
+  "system_calls": {
+   "total": 275,
+   "any360": 275,
+   "ready": 0,
+   "runtime": 0,
+   "stub": 0,
+   "missing": 0
+  },
+  "gpu_units": {
+   "total": 323,
+   "native": 283,
+   "bound": true
+  },
+  "functions": {
+   "total": 53832,
+   "native": 19,
+   "verified": 0,
+   "library": 5985,
+   "middleware": 4831,
+   "recompiled": 42997
+  },
+  "game_functions": {
+   "total": 42997,
+   "native": 0,
+   "verified": 0
+  }
  }
 ]

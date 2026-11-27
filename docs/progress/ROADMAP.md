@@ -1,6 +1,6 @@
 # Mirror's Edge: roadmap
 
-Generated on 2026-11-27 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-11-28 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
@@ -43,8 +43,8 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
 | XDK D3DX and XGraphics (shader compiler) | 4,134 | 501,612 | 0 | 0 | 4,134 |
-| XDK D3D runtime | 538 | 34,277 | 1 | 0 | 537 |
-| C runtime (CRT) | 389 | 21,853 | 0 | 0 | 389 |
+| XDK D3D runtime | 538 | 34,277 | 5 | 0 | 533 |
+| C runtime (CRT) | 389 | 21,853 | 14 | 0 | 375 |
 | XDK Xbox Live and voice (XOnline, XHV) | 333 | 20,808 | 0 | 0 | 333 |
 | XDK audio (XAudio, XMA) | 331 | 19,221 | 0 | 0 | 331 |
 | XAPI (Win32 layer over the kernel and XAM) | 195 | 8,410 | 0 | 0 | 195 |

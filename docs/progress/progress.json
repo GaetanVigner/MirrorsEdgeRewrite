@@ -1,6 +1,6 @@
 {
  "title": "Mirror's Edge",
- "date": "2026-11-27",
+ "date": "2026-11-28",
  "system_calls": {
   "total": 275,
   "any360": 275,
@@ -16,9 +16,9 @@
  },
  "functions": {
   "total": 53832,
-  "native": 1,
+  "native": 19,
   "verified": 0,
-  "library": 6003,
+  "library": 5985,
   "middleware": 4831,
   "recompiled": 42997
  },
@@ -29,9 +29,9 @@
  },
  "instructions": {
   "total": 3276176,
-  "native": 45,
+  "native": 510,
   "verified": 0,
-  "library": 612849,
+  "library": 612384,
   "middleware": 462575,
   "recompiled": 2200707
  }

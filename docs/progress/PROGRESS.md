@@ -1,6 +1,6 @@
 # Mirror's Edge: rewrite progress
 
-Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-11-28 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -12,9 +12,9 @@ Generated on 2026-11-27 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 283 | 323 | 88% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
 | Game functions rewritten in C++ | 0 | 42,997 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 1 | 6,004 | 0.02% | replaced as units, not decompiled |
+| Library functions (SDK, middleware) replaced | 19 | 6,004 | 0.3% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 4,831 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 45 | 3,276,176 | 0.00% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 510 | 3,276,176 | 0.02% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -349,20 +349,38 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | code 828xxxxx | game | 5,234 | 206,296 | 0 | 0 | 5,234 | 0% |
 | code 82Axxxxx | game | 1,545 | 106,729 | 0 | 0 | 1,545 | 0% |
 | code 82Exxxxx | game | 4,670 | 96,743 | 0 | 0 | 4,670 | 0% |
-| XDK D3D runtime | library | 538 | 34,277 | 1 | 0 | 537 | 0.2% |
+| XDK D3D runtime | library | 538 | 34,277 | 5 | 0 | 533 | 0.9% |
 | code 82Dxxxxx | game | 142 | 31,471 | 0 | 0 | 142 | 0% |
-| C runtime (CRT) | library | 389 | 21,853 | 0 | 0 | 389 | 0% |
+| C runtime (CRT) | library | 389 | 21,853 | 14 | 0 | 375 | 3.6% |
 | code 82Bxxxxx | game | 299 | 21,802 | 0 | 0 | 299 | 0% |
 | XDK Xbox Live and voice (XOnline, XHV) | library | 333 | 20,808 | 0 | 0 | 333 | 0% |
 | XDK audio (XAudio, XMA) | library | 331 | 19,221 | 0 | 0 | 331 | 0% |
 | XAPI (Win32 layer over the kernel and XAM) | library | 195 | 8,410 | 0 | 0 | 195 | 0% |
 | libpng 1.0.5 and zlib 1.1.4 | library | 84 | 6,713 | 0 | 0 | 84 | 0% |
 
-<details><summary>The 1 rewritten functions</summary>
+<details><summary>The 19 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
-| `827FF5D0` | XDK D3D runtime | 45 | `D3dGpuWaitStep` | xdk_natives.cpp |
+| `827FEAE0` | XDK D3D runtime | 29 | `ResourceAddRefOrOriginal` | xdk_natives.cpp |
+| `827FEB58` | XDK D3D runtime | 32 | `ResourceReleaseOrOriginal` | xdk_natives.cpp |
+| `827FEC40` | XDK D3D runtime | 35 | `D3dState` | xdk_natives.cpp |
+| `828106A0` | XDK D3D runtime | 38 | `D3dState` | xdk_natives.cpp |
+| `82816A00` | XDK D3D runtime | 80 | `LinkShadersOrOriginal` | xdk_natives.cpp |
+| `829E3C48` | C runtime (CRT) | 42 | `CrtCopyForward` | xdk_natives.cpp |
+| `829E3F18` | C runtime (CRT) | 8 | `CrtWcscpy` | xdk_natives.cpp |
+| `829E3F38` | C runtime (CRT) | 9 | `CrtWcslen` | xdk_natives.cpp |
+| `829E55B0` | C runtime (CRT) | 40 | `CrtMemset` | xdk_natives.cpp |
+| `829E5DD0` | C runtime (CRT) | 17 | `CrtWcscmp` | xdk_natives.cpp |
+| `829E6738` | C runtime (CRT) | 23 | `CrtStrncpy` | xdk_natives.cpp |
+| `829E7000` | C runtime (CRT) | 31 | `CrtStrstr` | xdk_natives.cpp |
+| `829E7E60` | C runtime (CRT) | 19 | `CrtStrncmp` | xdk_natives.cpp |
+| `829E8940` | C runtime (CRT) | 23 | `CrtWcsncpy` | xdk_natives.cpp |
+| `829E8DD8` | C runtime (CRT) | 17 | `CrtIsnan` | xdk_natives.cpp |
+| `829E9650` | C runtime (CRT) | 21 | `CrtStricmp` | xdk_natives.cpp |
+| `829EE070` | C runtime (CRT) | 6 | `CrtGetExp` | xdk_natives.cpp |
+| `829F40C0` | C runtime (CRT) | 22 | `CrtStrrchr` | xdk_natives.cpp |
+| `829F4F48` | C runtime (CRT) | 18 | `CrtMbtowc` | xdk_natives.cpp |
 
 </details>
 
