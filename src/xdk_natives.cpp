@@ -9,6 +9,12 @@
 #include "any360/host/d3d_draw.h"
 #include "any360/host/d3d_selftest.h"
 #include "any360/host/xdk_natives.h"
+#include "d3d_layout.h"
+
+// The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's
+// titles/mirrorsedge/d3d_layout.json), set before the title's first D3D call.
+[[maybe_unused]] static const bool kD3dLayoutSet =
+    (::any360::host::rexglue::xdk::SetD3dLayout(mirrorsedge_d3d::kLayout), true);
 
 // The guest function at `address` runs Any360's D3D handler `handler` (any360::host::rexglue::d3d_draw), with its
 // own code as the fallback.
@@ -52,9 +58,17 @@ ANY360_XDK_BIND(829EE070, CrtGetExp)
 // The D3D runtime: resources' type and reference counts, the format block table, the shaders' link.
 ANY360_XDK_BIND(827FEC40, D3dState<::any360::host::rexglue::xdk::d3d_state::ResourceType>)
 ANY360_XDK_BIND(828106A0, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
+ANY360_XDK_BIND(82801570, D3dState<::any360::host::rexglue::xdk::d3d_state::ViewportEnable>)
+ANY360_XDK_BIND(82804DD0, D3dState<::any360::host::rexglue::xdk::d3d_state::DrawVerticesUp>)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
 MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
+
+// DrawVerticesUP's BeginVertices and its copy of the vertices (the CRT's memcpy).
+extern "C" void sub_82804938(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_829E37C0(PPCContext& __restrict ctx, uint8_t* base);
+[[maybe_unused]] static const bool kDrawUpSet = (::any360::host::rexglue::xdk::d3d_state::g_begin_vertices = &sub_82804938,
+                                                 ::any360::host::rexglue::xdk::d3d_state::g_vertex_copy = &sub_829E37C0, true);
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
 extern "C" void sub_827FE408(PPCContext& __restrict ctx, uint8_t* base);
@@ -66,6 +80,8 @@ extern "C" void __imp__sub_828106A0(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_827FEAE0(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_827FEB58(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82816A00(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_82801570(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_82804DD0(PPCContext& __restrict ctx, uint8_t* base);
 namespace {
 namespace xs = any360::host::rexglue::xdk::d3d_state;
 namespace cs = any360::host::rexglue::d3d::state;
@@ -75,3 +91,5 @@ ANY360_D3D_CASE(format_block, "Format block", __imp__sub_828106A0, State<xs::For
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_827FEAE0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_827FEB58, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00, state::ShaderLink);
+ANY360_D3D_CASE(viewport_enable, "ViewportEnable", __imp__sub_82801570, State<xs::ViewportEnable, cs::ViewportEnable>);
+ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_82804DD0, State<xs::DrawVerticesUp, cs::DrawUps>);
