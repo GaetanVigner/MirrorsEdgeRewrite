@@ -60,6 +60,8 @@ ANY360_XDK_BIND(827FEC40, D3dState<::any360::host::rexglue::xdk::d3d_state::Reso
 ANY360_XDK_BIND(828106A0, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
 ANY360_XDK_BIND(82801570, D3dState<::any360::host::rexglue::xdk::d3d_state::ViewportEnable>)
 ANY360_XDK_BIND(82804DD0, D3dState<::any360::host::rexglue::xdk::d3d_state::DrawVerticesUp>)
+ANY360_XDK_BIND_WITH(82815D78, D3dDirtyWords, mirrorsedge_d3d::kLayout.command_cursor)
+ANY360_XDK_BIND(82806CE8, D3dBufferAppend)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
 MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
@@ -82,6 +84,7 @@ extern "C" void __imp__sub_827FEB58(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82816A00(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82801570(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void __imp__sub_82804DD0(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void __imp__sub_82815D78(PPCContext& __restrict ctx, uint8_t* base);
 namespace {
 namespace xs = any360::host::rexglue::xdk::d3d_state;
 namespace cs = any360::host::rexglue::d3d::state;
@@ -93,3 +96,4 @@ ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_827FEB58, state
 ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00, state::ShaderLink);
 ANY360_D3D_CASE(viewport_enable, "ViewportEnable", __imp__sub_82801570, State<xs::ViewportEnable, cs::ViewportEnable>);
 ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_82804DD0, State<xs::DrawVerticesUp, cs::DrawUps>);
+ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_82815D78, DirtyUpload<48, true>);
