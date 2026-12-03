@@ -4,7 +4,7 @@ param(
     [string]$Sdk = 'F:\Crackdown\crackdown-xbox360-recompiled\tools\rexglue\win-amd64',
     [string]$Config = 'Release',
     [string]$BuildDir = 'out\build',
-    [string]$Any360 = 'F:\Crackdown\any360',
+    [string]$Any360 = 'F:\Any360\any360',
     # FFmpeg's headers (thirdparty\FFmpeg of the ReXGlue SDK's source) for any360::sys's XMA decoder; without them the
     # audio group of the system binding stays on the runtime.
     [string]$FFmpeg = 'F:\Crackdown\ffmpeg-headers',
