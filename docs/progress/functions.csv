@@ -22803,7 +22803,7 @@ address,module,kind,instructions,state,handler,file
 82801540,XDK D3D runtime,library,3,library,,
 82801550,XDK D3D runtime,library,3,library,,
 82801560,XDK D3D runtime,library,3,library,,
-82801570,XDK D3D runtime,library,16,library,,
+82801570,XDK D3D runtime,library,16,native,D3dState,xdk_natives.cpp
 828015B0,XDK D3D runtime,library,3,library,,
 828015C0,XDK D3D runtime,library,36,library,,
 82801650,XDK D3D runtime,library,2,library,,
@@ -22910,7 +22910,7 @@ address,module,kind,instructions,state,handler,file
 82803678,XDK D3D runtime,library,265,library,,
 82803AA0,XDK D3D runtime,library,933,library,,
 82804938,XDK D3D runtime,library,294,library,,
-82804DD0,XDK D3D runtime,library,18,library,,
+82804DD0,XDK D3D runtime,library,18,native,D3dState,xdk_natives.cpp
 82804E18,XDK D3D runtime,library,327,library,,
 82805338,XDK D3D runtime,library,252,library,,
 82805728,XDK D3D runtime,library,276,library,,
@@ -22935,7 +22935,7 @@ address,module,kind,instructions,state,handler,file
 82806BD8,XDK D3D runtime,library,4,library,,
 82806BE8,XDK D3D runtime,library,60,library,,
 82806CD8,XDK D3D runtime,library,4,library,,
-82806CE8,XDK D3D runtime,library,33,library,,
+82806CE8,XDK D3D runtime,library,33,native,D3dBufferAppend,xdk_natives.cpp
 82806D70,XDK D3D runtime,library,32,library,,
 82806DF0,XDK D3D runtime,library,280,library,,
 82807250,XDK D3D runtime,library,48,library,,
@@ -23092,7 +23092,7 @@ address,module,kind,instructions,state,handler,file
 82815730,XDK D3D runtime,library,46,library,,
 828157E8,XDK D3D runtime,library,126,library,,
 828159E0,XDK D3D runtime,library,229,library,,
-82815D78,XDK D3D runtime,library,48,library,,
+82815D78,XDK D3D runtime,library,48,native,D3dDirtyWords,xdk_natives.cpp
 82815E38,XDK D3D runtime,library,95,library,,
 82815FB8,XDK D3D runtime,library,86,library,,
 82816110,XDK D3D runtime,library,85,library,,

@@ -1,6 +1,6 @@
 # Mirror's Edge: roadmap
 
-Generated on 2026-11-28 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-15 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
@@ -13,15 +13,10 @@ The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXG
 - Occlusion queries are answered with a fixed count (`--any360_gpu_occlusion_counts=false`, every object visible, as ReXGlue does): with real counts the game's culling makes small models (air conditioners, vents) flicker; the cause is not found yet.
 - Frame rate: the game's 30 FPS is not reached everywhere yet.
 
-GPU features `any360::gfx` does not handle yet (40 of 323; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
-| command processor | MEM_WRITE_CNTR, COND_EXEC, EVENT_WRITE_CFL, DRAW_INDX_2_BIN, SET_STATE, SET_BIN_BASE_OFFSET, IM_STORE |
-| primitive types | kTriangleWithWFlags, kExplicitMajorModeForceStart, k2DCopyRectListV1, k2DCopyRectListV2, k2DCopyRectListV3, k2DFillRectList, k2DLineStrip, k2DTriStrip |
-| render features | tessellation |
-| texture formats | k_1_REVERSE, k_1, k_8_B, k_16_16_EDRAM, k_8_8_8_8_A, k_16_16_16_16_EDRAM, k_32, k_32_32, k_32_32_32_32, k_32_AS_8, k_32_AS_8_8, k_16_MPEG, k_16_16_MPEG, k_8_INTERLACED, k_32_AS_8_INTERLACED, k_32_AS_8_8_INTERLACED, k_16_INTERLACED, k_16_MPEG_INTERLACED, k_16_16_MPEG_INTERLACED, k_32_32_32_FLOAT, k_DXT3A_AS_1_1_1_1, k_8_8_8_8_GAMMA_EDRAM, k_2_10_10_10_FLOAT_EDRAM |
-| vertex formats | kUndefined |
 
 ## 3. Any360 as the host
 
@@ -43,7 +38,7 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
 | XDK D3DX and XGraphics (shader compiler) | 4,134 | 501,612 | 0 | 0 | 4,134 |
-| XDK D3D runtime | 538 | 34,277 | 5 | 0 | 533 |
+| XDK D3D runtime | 538 | 34,277 | 9 | 0 | 529 |
 | C runtime (CRT) | 389 | 21,853 | 14 | 0 | 375 |
 | XDK Xbox Live and voice (XOnline, XHV) | 333 | 20,808 | 0 | 0 | 333 |
 | XDK audio (XAudio, XMA) | 331 | 19,221 | 0 | 0 | 331 |

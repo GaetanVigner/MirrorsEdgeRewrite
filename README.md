@@ -1,36 +1,47 @@
-# Mirror's Edge Rewrite
+# Mirror's Edge (Xbox 360) — native PC recompilation (static recomp) on Any360
 
-<!-- benchmark:begin -->
-> [!IMPORTANT]
-> ## Benchmark: Any360 against ReXGlue, uncapped
->
-> Same build, same route (the first level, replayed from a recorded run), every frame cap lifted on both (the game's
-> own 62 FPS limit with `--mirrorsedge_frame_rate=0`, the vblank and the vsync), 5 launches on Any360 and 6 on
-> ReXGlue, alternating; periods 40-100 s after launch. 2026-11-26, Any360 `65dcfdb`, AMD Ryzen 7 7800X3D,
-> NVIDIA GeForce RTX 5070 Ti, 720p. ReXGlue here means its GPU and kernel; the controller, the profile and saves (XAM)
-> and the files stay on Any360, which the replayed route needs.
->
-> | Median of the launches (range) | Any360 | ReXGlue |
-> |---|---:|---:|
-> | Average FPS | 179 (177-209) | **205** (194-258) |
-> | Median frame time | 5.65 ms | **4.98 ms** |
-> | 10% low | 144 FPS | **170 FPS** |
-> | 1% low | 121 FPS (117-128) | **146 FPS** (138-173) |
-> | Slowest frame | 55 ms (24-66) | **23 ms** (21-26) |
-> | Process private memory, peak | **4.1 GB** | 13.3 GB |
->
-> ReXGlue is faster today: every ReXGlue launch has a higher 1% low than every Any360 launch (rank test z 2.7), and
-> fewer long frames; the average leans the same way (not proven, z 1.6). Any360's own report names its limit: the
-> command processor's thread. Any360 holds 4.1 GB where ReXGlue's memory grows with every frame drawn (13.3 GB after
-> 100 s uncapped). At the game's usual caps (30 and 62 FPS) both hold the cap with lows that do not differ.
-> Method, raw logs and scripts: [docs/perf/2026-11-26-any360-vs-rexglue](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md).
-<!-- benchmark:end -->
+**Mirror's Edge on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the sixth title the toolkit runs, and the first on Unreal Engine 3, whose depth pre-pass, predicated tiling and shadow maps fixed renderer bugs every title shares.
 
-**Mirror's Edge (Xbox 360, 2008), statically recompiled to native PC code and rewritten, step by step, onto [Any360](https://github.com/GaetanVigner/Any360).** It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the sixth title the toolkit runs, and the first on Unreal Engine 3, whose depth pre-pass, predicated tiling and shadow maps fixed renderer bugs every title shares.
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/MirrorsEdgeRewrite?label=release)](https://github.com/GaetanVigner/MirrorsEdgeRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-pre--0.1.568-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+
+## Screenshots
+
+<p align="center">
+<img src="docs/screenshots/pope-office-720p.jpg" width="24%" alt="Mirror's Edge Xbox 360 recompiled PC screenshot – Robert Pope's office at 720p, Any360 0.1.824"/>
+<img src="docs/screenshots/handshake-720p.jpg" width="24%" alt="Mirror's Edge Xbox 360 recompiled PC screenshot – first person in Pope's office at 720p, Any360 0.1.824"/>
+<img src="docs/screenshots/office-cutscene-720p.jpg" width="24%" alt="Mirror's Edge Xbox 360 recompiled PC screenshot – the office cutscene at 720p, Any360 0.1.824"/>
+<img src="docs/screenshots/main-menu-720p.jpg" width="24%" alt="Mirror's Edge Xbox 360 recompiled PC screenshot – the main menu at 720p, Any360 0.1.811"/>
+</p>
+
+Drawn by Any360's Vulkan renderer from our own runs of the recompiled game.
+
+## Play it
+
+1. Download the latest release: [https://github.com/GaetanVigner/MirrorsEdgeRewrite/releases/latest](https://github.com/GaetanVigner/MirrorsEdgeRewrite/releases/latest) (Windows x64; no game data in it).
+2. Dump your own copy of the game (see below) next to the executable, in `game\`.
+3. Launch it through [Any360Launcher](https://github.com/GaetanVigner/Any360Launcher), which finds your games, sets the options (resolution scale, frame rate, anti-aliasing, controls) and starts the port; or run the executable directly.
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA disc, title 45410850); the recompiled C++ is generated on your machine from your disc's `default.xex`.
 
-## Where the rewrite stands
+## Benchmark
+
+Frame rate uncapped, the same route every launch (route2, a recorded input replay from boot through the menus into the first level; the game's 62 FPS limit, the vblank and the vsync lifted); Ryzen 7 7800X3D (game on cores 0-7), RTX 5070 Ti, 32 GB, Windows 11. Each column is one Any360 version, newest on the right; older columns are kept as measured. The lows are the frame rates of the 90th and 99th percentile frame times: the stutter an average hides.
+
+| | Any360 none (2026-11-26) | Any360 pre-0.1.568 (2026-11-26) |
+|---|---:|---:|
+| Average FPS | 205.0 | **179.0** |
+| Median FPS | 200.8 | **177.0** |
+| 10% low FPS | 170.0 | **144.0** |
+| 1% low FPS | 146.0 | **121.0** |
+| Private memory | 13.3 GB | **4.1 GB** |
+| Render resolution | 1280x720 (1x) | **1280x720 (1x)** |
+| Launches | 6 | **5** |
+| Raw runs | [logs](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md) | [logs](docs/perf/2026-11-26-any360-vs-rexglue/NOTES.md) |
+
+- Any360 none: ReXGlue only: the same build on ReXGlue's own GPU and kernel (not Any360), for comparison; memory grows with every frame drawn. Periods 40-100 s after launch (older protocol, not cut to gameplay by a log marker); medians of the launches.
+- Any360 pre-0.1.568: Periods 40-100 s after launch (older protocol, not cut to gameplay by a log marker); medians of the launches. No new column for the 2026-12-14 release: release benches come later as a separate pass.
+
+## Progress
 
 <!-- progress:begin -->
 [![Mirror's Edge: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
@@ -38,14 +49,12 @@
 | | Where it stands |
 |---|---|
 | **System calls** | 275 of 275 on `any360::sys` |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 283 of 323 Xbox 360 GPU features |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
 | **Game code** | 0 of 42,997 functions rewritten in C++ (0%) |
 
-Updated 2026-11-28. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-15, built and tested with Any360 0.1.832 (16c33192, modified). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
-
-## What this is
 
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
@@ -59,25 +68,27 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
-## Any360
+## Built on
 
-[Any360](https://github.com/GaetanVigner/Any360) is the toolkit this rewrite is built on: a system layer, a renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next, and each piece is checked in the games before it is trusted.
+- **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
+  - **`any360::sys`**: the console's system calls (files, threads, memory, profile and saves, audio with a native XMA decoder, input), each tested against the reference runtime.
+  - **`any360::gfx`**: the Xbox 360 GPU's command stream drawn by a Vulkan renderer (resolution scale, host anti-aliasing, frame rates above the console's).
+  - **`any360::xdk`**: the functions games link from the XDK, each with a reference model, unit tests and a benchmark, compared with the game's own code in game before it is bound.
+- **[Any360Launcher](https://github.com/GaetanVigner/Any360Launcher)**, the launcher: one place to find, configure and start every Any360 game.
 
-- **`any360::sys`**: the console's system calls (files, threads, memory, profile and saves, audio with a native XMA decoder, input), each tested against the reference runtime.
-- **`any360::gfx`**: the Xbox 360 GPU's command stream drawn by a Vulkan renderer (resolution scale, host anti-aliasing, frame rates above the console's).
-- **`any360::xdk`**: the functions games link from the XDK (the C runtime's `memcpy`, `memmove`, `memset`, the vector copy), each with a reference model, unit tests and a benchmark, and compared with the game's own code on every call in game before it is bound.
-
-The games rewritten on it, each with the same report of where it stands:
+The other Xbox 360 games recompiled on Any360, each with the same report:
 
 - [Crackdown](https://github.com/GaetanVigner/CrackdownRewrite)
 - [The Simpsons Game](https://github.com/GaetanVigner/TheSimpsonsGameRewrite)
 - [Test Drive Unlimited](https://github.com/GaetanVigner/TDURewrite)
 - [Call of Duty: Black Ops](https://github.com/GaetanVigner/CoDBoRewrite)
 - [Mirror's Edge](https://github.com/GaetanVigner/MirrorsEdgeRewrite) (this repository)
+- [WWE SmackDown vs. Raw 2009](https://github.com/GaetanVigner/SvR2009Rewrite)
+- [Split/Second](https://github.com/GaetanVigner/SplitSecondRewrite)
 
-How it is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
+How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
-## Running it on Any360
+## Running it
 
 Both bindings are on by default:
 
@@ -85,13 +96,11 @@ Both bindings are on by default:
 mirrorsedge.exe
 ```
 
-`--any360_gpu=false` draws the game through ReXGlue's GPU instead of `any360::gfx`; `--any360_sys_groups=none` puts the Xbox system calls back on ReXGlue's kernel. `--any360_gpu_occlusion_counts=true` counts the occlusion queries on the GPU (off for now: small models flicker with it). `--mirrorsedge_frame_rate=0` lifts the game's own 62 FPS limit (Unreal Engine 3's frame smoothing; `N` caps it at N, the default keeps the game's), for benchmarks with `--any360_gpu_vblank_hz=1000` (or `--vsync=false` on ReXGlue's GPU).
-
-The pad prompts follow the controller in your hands: each button glyph of the game's prompt font (`UI_Fonts_XboxButtons`) is redrawn, sharp, from Any360's glyph sets for the pad you use (Xbox 360 and One, PlayStation 3 to 5, Switch, Steam Controller and Deck; the keyboard's keys once a bindings file names them, the Any360Launcher's controls page) and for your bindings ([src/glyph_adapter.cpp](src/glyph_adapter.cpp); the sets are copied into `glyphs\` next to the executable by the build, and a release ships that folder too).
+`--any360_gpu=false` draws the game through ReXGlue's GPU instead of `any360::gfx`; `--any360_sys_groups=none` puts the Xbox system calls back on ReXGlue's kernel. `--any360_gpu_occlusion_counts=true` counts the occlusion queries on the GPU (off for now: small models flicker with it).
 
 `--any360_fps_overlay=true` draws Any360's frame counter over the top-left corner of the picture (frames per second, frame time and the slowest of the last half second, median and 10% / 1% lows of the last 512 frames, GPU time a frame): the same for every game on `any360::gfx`, off by default and free when off. The Any360Launcher's Video options switch it on. In game, Any360's keys: F2 shows or hides it, F5 saves a screenshot, F6 profiles every thread, F8 records a GPU capture (docs/GFX.md in Any360).
 
-## Building
+## Building it yourself
 
 Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `bin\rexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
 
@@ -111,5 +120,7 @@ Code reached only through vtables or data pointers is invisible to the codegen: 
 ## Legal and licence
 
 An unofficial fan project, not affiliated with or endorsed by Electronic Arts or DICE. It is not a replacement for the game: you still need to own a copy, and nothing of the game is in this repository.
+
+No game data, no game binaries and no keys are in this repository or its releases: you need your own copy of the game.
 
 AI tools (Claude Code) are used for code analysis, development, testing and documentation of this rewrite; changes are directed and tested by the maintainer.

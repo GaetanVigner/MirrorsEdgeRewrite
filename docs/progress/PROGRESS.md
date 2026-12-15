@@ -1,6 +1,6 @@
 # Mirror's Edge: rewrite progress
 
-Generated on 2026-11-28 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-15 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.832 (16c33192, modified). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -9,12 +9,12 @@ Generated on 2026-11-28 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
 | System calls on `any360::sys` | 275 | 275 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel): the 272 system calls the title imports are all native |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 283 | 323 | 88% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
 | Game functions rewritten in C++ | 0 | 42,997 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 19 | 6,004 | 0.3% | replaced as units, not decompiled |
+| Library functions (SDK, middleware) replaced | 23 | 6,004 | 0.4% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 4,831 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 510 | 3,276,176 | 0.02% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 625 | 3,276,176 | 0.02% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -320,16 +320,16 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 
 | Family | Native | Not yet | Total |
 |---|---|---|---|
-| command processor | 43 | 7 | 50 |
-| primitive types | 11 | 8 | 19 |
-| render features | 54 | 1 | 55 |
+| command processor | 43 | 0 | 43 |
+| primitive types | 11 | 0 | 11 |
+| render features | 55 | 0 | 55 |
 | render target formats | 14 | 0 | 14 |
 | shader ALU scalar | 50 | 0 | 50 |
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 41 | 23 | 64 |
-| vertex formats | 15 | 1 | 16 |
+| texture formats | 42 | 0 | 42 |
+| vertex formats | 15 | 0 | 15 |
 
 ## Game code
 
@@ -349,7 +349,7 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | code 828xxxxx | game | 5,234 | 206,296 | 0 | 0 | 5,234 | 0% |
 | code 82Axxxxx | game | 1,545 | 106,729 | 0 | 0 | 1,545 | 0% |
 | code 82Exxxxx | game | 4,670 | 96,743 | 0 | 0 | 4,670 | 0% |
-| XDK D3D runtime | library | 538 | 34,277 | 5 | 0 | 533 | 0.9% |
+| XDK D3D runtime | library | 538 | 34,277 | 9 | 0 | 529 | 1.7% |
 | code 82Dxxxxx | game | 142 | 31,471 | 0 | 0 | 142 | 0% |
 | C runtime (CRT) | library | 389 | 21,853 | 14 | 0 | 375 | 3.6% |
 | code 82Bxxxxx | game | 299 | 21,802 | 0 | 0 | 299 | 0% |
@@ -358,14 +358,18 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | XAPI (Win32 layer over the kernel and XAM) | library | 195 | 8,410 | 0 | 0 | 195 | 0% |
 | libpng 1.0.5 and zlib 1.1.4 | library | 84 | 6,713 | 0 | 0 | 84 | 0% |
 
-<details><summary>The 19 rewritten functions</summary>
+<details><summary>The 23 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
 | `827FEAE0` | XDK D3D runtime | 29 | `ResourceAddRefOrOriginal` | xdk_natives.cpp |
 | `827FEB58` | XDK D3D runtime | 32 | `ResourceReleaseOrOriginal` | xdk_natives.cpp |
 | `827FEC40` | XDK D3D runtime | 35 | `D3dState` | xdk_natives.cpp |
+| `82801570` | XDK D3D runtime | 16 | `D3dState` | xdk_natives.cpp |
+| `82804DD0` | XDK D3D runtime | 18 | `D3dState` | xdk_natives.cpp |
+| `82806CE8` | XDK D3D runtime | 33 | `D3dBufferAppend` | xdk_natives.cpp |
 | `828106A0` | XDK D3D runtime | 38 | `D3dState` | xdk_natives.cpp |
+| `82815D78` | XDK D3D runtime | 48 | `D3dDirtyWords` | xdk_natives.cpp |
 | `82816A00` | XDK D3D runtime | 80 | `LinkShadersOrOriginal` | xdk_natives.cpp |
 | `829E3C48` | C runtime (CRT) | 42 | `CrtCopyForward` | xdk_natives.cpp |
 | `829E3F18` | C runtime (CRT) | 8 | `CrtWcscpy` | xdk_natives.cpp |

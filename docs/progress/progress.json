@@ -1,6 +1,7 @@
 {
  "title": "Mirror's Edge",
- "date": "2026-11-28",
+ "date": "2026-12-15",
+ "any360": "0.1.832 (16c33192, modified)",
  "system_calls": {
   "total": 275,
   "any360": 275,
@@ -10,15 +11,15 @@
   "missing": 0
  },
  "gpu_units": {
-  "total": 323,
-  "native": 283,
+  "total": 285,
+  "native": 285,
   "bound": true
  },
  "functions": {
   "total": 53832,
-  "native": 19,
+  "native": 23,
   "verified": 0,
-  "library": 5985,
+  "library": 5981,
   "middleware": 4831,
   "recompiled": 42997
  },
@@ -29,9 +30,9 @@
  },
  "instructions": {
   "total": 3276176,
-  "native": 510,
+  "native": 625,
   "verified": 0,
-  "library": 612384,
+  "library": 612269,
   "middleware": 462575,
   "recompiled": 2200707
  }
