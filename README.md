@@ -1,3 +1,7 @@
+<!-- title_readme:icon begin ff3fe25e -->
+<img src="docs/icon.png" alt="Mirror's Edge icon" width="128" height="128" align="right"/>
+
+<!-- title_readme:icon end -->
 <!-- title_readme:header begin dbe1f0be -->
 # Mirror's Edge (Xbox 360) — native PC recompilation (static recomp) on Any360
 
