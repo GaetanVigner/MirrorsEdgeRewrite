@@ -91,9 +91,6 @@ ANY360_XDK_BIND(82801B40, D3dState<xs::Field<xf::kHiZControlBit2>>)
 ANY360_XDK_BIND(82801B70, D3dState<xs::Field<xf::kHiZControlBit5>>)
 ANY360_XDK_BIND(82801BA0, D3dState<xs::Field<xf::kHiZControlByte1>>)
 
-// XAudio's mix (xdk::XAudioMix): lock 0x8310CAC0, XMemSet sub_82B5E690 steps by the global 0x8307B628; vmaddfp fused
-// (Any360's tools/xaudio_bindings.py mirrorsedge). Its ramp sub_82824D10 has another form than the native's.
-ANY360_XDK_BIND_XAUDIO_MIX(82824990, 0x8310CAC0, 0x8307B628, kFused)
 // XAudio's I3DL2 reverb (xdk::XAudioI3dl2Reverb), build E; vmaddfp fused.
 ANY360_XDK_BIND_XAUDIO_I3DL2(82826620, kE, kFused)
 
