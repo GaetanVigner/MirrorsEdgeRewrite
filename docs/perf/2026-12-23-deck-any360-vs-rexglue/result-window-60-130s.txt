@@ -1,0 +1,18 @@
+any360: 5 launches
+  v0-r1.log: 7 periods, FPS 63.2, median 15.71 ms, 10% low 54.4, 1% low 43.7, slowest 38.4 ms, private max 0 MB
+  v0-r2.log: 7 periods, FPS 63.1, median 15.75 ms, 10% low 54.5, 1% low 44.0, slowest 38.4 ms, private max 0 MB
+  v0-r3.log: 7 periods, FPS 63.2, median 15.72 ms, 10% low 54.3, 1% low 43.4, slowest 39.3 ms, private max 0 MB
+  v0-r4.log: 7 periods, FPS 63.7, median 15.52 ms, 10% low 54.9, 1% low 43.5, slowest 36.9 ms, private max 0 MB
+  v0-r5.log: 7 periods, FPS 63.1, median 15.86 ms, 10% low 54.4, 1% low 43.3, slowest 48.5 ms, private max 0 MB
+  periods 35: FPS mean 63.2 (median 66.8, min 51.9, max 70.1); median ms mean 15.7 (median 14.9, min 14.1, max 18.7); 10% low mean 54.5 (median 58.2, min 40.8, max 62.2); 1% low mean 43.6 (median 46.0, min 30.2, max 49.3); private MB mean 0.0 (median 0.0, min 0.0, max 0.0)
+rexglue: 5 launches
+  v1-r1.log: 14 periods, FPS 48.6, median 20.21 ms, 10% low 44.6, 1% low 32.4, slowest 99.9 ms, private max 0 MB
+  v1-r2.log: 14 periods, FPS 48.5, median 20.27 ms, 10% low 44.6, 1% low 31.6, slowest 91.2 ms, private max 0 MB
+  v1-r3.log: 14 periods, FPS 48.5, median 20.18 ms, 10% low 44.7, 1% low 31.6, slowest 58.9 ms, private max 0 MB
+  v1-r4.log: 14 periods, FPS 48.6, median 20.20 ms, 10% low 44.5, 1% low 32.3, slowest 77.5 ms, private max 0 MB
+  v1-r5.log: 14 periods, FPS 49.0, median 20.08 ms, 10% low 44.9, 1% low 33.0, slowest 60.7 ms, private max 0 MB
+  periods 70: FPS mean 48.6 (median 48.8, min 39.2, max 52.8); median ms mean 20.2 (median 20.1, min 18.9, max 24.1); 10% low mean 44.7 (median 45.4, min 32.6, max 49.5); 1% low mean 32.2 (median 31.4, min 20.5, max 42.4); private MB mean 0.0 (median 0.0, min 0.0, max 0.0)
+rexglue against any360, periods (not independent: nested in launches): fps z -8.26, median z +8.33, p10 z -4.97, p1 z -6.86, slowest z +6.48, private z +0.00
+rexglue against any360, launch means (the test to quote): fps z -2.61, median z +2.61, p10 z -2.61, p1 z -2.61, slowest z +2.61, private z +0.00
+any360: slowest frame of a 5-s period, median 23.9 ms, 90th percentile 36.9 ms
+rexglue: slowest frame of a 5-s period, median 36.0 ms, 90th percentile 53.9 ms
