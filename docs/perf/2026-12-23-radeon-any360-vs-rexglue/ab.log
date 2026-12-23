@@ -1,0 +1,32 @@
+﻿2026-12-23T08:47:20 exe 12/23/2026 05:20:34; 5 a variant, 112 s, mask 0xF000, lot R
+2026-12-23T09:01:49 rexglue 1 log=mirrorsedge_448.log exited=False private=2081MB
+2026-12-23T09:01:49 rexglue 1 device: [2026-12-23 08:59:55.361] [info] [gpu] [t47352] DXGI adapter: AMD Radeon(TM) Graphics (vendor 0x1002, device 0x164E)
+2026-12-23T09:01:49 rexglue 1 mask: mask 0xF000
+2026-12-23T09:03:43 any360 1 log=mirrorsedge_449.log exited=False private=3081MB
+2026-12-23T09:03:43 any360 1 device: [2026-12-23 09:01:49.447] [info] [gpu] [t36760] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05) | [2026-12-23 09:01:51.253] [info] [core] [t36760] Any360: Vulkan device AMD Radeon(TM) Graphics
+2026-12-23T09:03:43 any360 1 mask: mask 0xF000
+2026-12-23T09:05:38 rexglue 2 log=mirrorsedge_450.log exited=False private=3518MB
+2026-12-23T09:05:38 rexglue 2 device: [2026-12-23 09:03:43.911] [info] [gpu] [t33900] DXGI adapter: AMD Radeon(TM) Graphics (vendor 0x1002, device 0x164E)
+2026-12-23T09:05:38 rexglue 2 mask: mask 0xF000
+2026-12-23T09:07:32 any360 2 log=mirrorsedge_451.log exited=False private=3068MB
+2026-12-23T09:07:32 any360 2 device: [2026-12-23 09:05:38.345] [info] [gpu] [t44148] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05) | [2026-12-23 09:05:38.966] [info] [core] [t44148] Any360: Vulkan device AMD Radeon(TM) Graphics
+2026-12-23T09:07:32 any360 2 mask: mask 0xF000
+2026-12-23T09:09:26 rexglue 3 log=mirrorsedge_452.log exited=False private=4048MB
+2026-12-23T09:09:26 rexglue 3 device: [2026-12-23 09:07:32.783] [info] [gpu] [t8856] DXGI adapter: AMD Radeon(TM) Graphics (vendor 0x1002, device 0x164E)
+2026-12-23T09:09:26 rexglue 3 mask: mask 0xF000
+2026-12-23T09:11:21 any360 3 log=mirrorsedge_453.log exited=False private=3211MB
+2026-12-23T09:11:21 any360 3 device: [2026-12-23 09:09:26.993] [info] [gpu] [t31876] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05) | [2026-12-23 09:09:27.626] [info] [core] [t31876] Any360: Vulkan device AMD Radeon(TM) Graphics
+2026-12-23T09:11:21 any360 3 mask: mask 0xF000
+2026-12-23T09:13:15 rexglue 4 log=mirrorsedge_454.log exited=False private=3586MB
+2026-12-23T09:13:15 rexglue 4 device: [2026-12-23 09:11:21.575] [info] [gpu] [t46288] DXGI adapter: AMD Radeon(TM) Graphics (vendor 0x1002, device 0x164E)
+2026-12-23T09:13:15 rexglue 4 mask: mask 0xF000
+2026-12-23T09:15:10 any360 4 log=mirrorsedge_455.log exited=False private=3153MB
+2026-12-23T09:15:10 any360 4 device: [2026-12-23 09:13:15.929] [info] [gpu] [t42164] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05) | [2026-12-23 09:13:16.608] [info] [core] [t42164] Any360: Vulkan device AMD Radeon(TM) Graphics
+2026-12-23T09:15:10 any360 4 mask: mask 0xF000
+2026-12-23T09:17:04 rexglue 5 log=mirrorsedge_456.log exited=False private=4053MB
+2026-12-23T09:17:04 rexglue 5 device: [2026-12-23 09:15:10.860] [info] [gpu] [t39932] DXGI adapter: AMD Radeon(TM) Graphics (vendor 0x1002, device 0x164E)
+2026-12-23T09:17:04 rexglue 5 mask: mask 0xF000
+2026-12-23T09:18:59 any360 5 log=mirrorsedge_457.log exited=False private=3072MB
+2026-12-23T09:18:59 any360 5 device: [2026-12-23 09:17:05.200] [info] [gpu] [t40452] DXGI adapter: NVIDIA GeForce RTX 5070 Ti (vendor 0x10DE, device 0x2C05) | [2026-12-23 09:17:05.865] [info] [core] [t40452] Any360: Vulkan device AMD Radeon(TM) Graphics
+2026-12-23T09:18:59 any360 5 mask: mask 0xF000
+2026-12-23T09:18:59 done
