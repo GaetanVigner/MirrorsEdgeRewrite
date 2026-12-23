@@ -8,8 +8,8 @@
 **Mirror's Edge on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's executable with ReXGlue v0.10.0, built directly on Any360 from its first day: the sixth title the toolkit runs, and the first on Unreal Engine 3, whose depth pre-pass, predicated tiling and shadow maps fixed renderer bugs every title shares.
 
 <!-- title_readme:header end -->
-<!-- title_readme:badges begin b7320ce6 -->
-[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/MirrorsEdgeRewrite?label=release)](https://github.com/GaetanVigner/MirrorsEdgeRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.824-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+<!-- title_readme:badges begin a15c4cbd -->
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/MirrorsEdgeRewrite?label=release)](https://github.com/GaetanVigner/MirrorsEdgeRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.865-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey)
 
 <!-- title_readme:badges end -->
 <!-- title_readme:screenshots begin cd93cf50 -->
