@@ -40,7 +40,7 @@ extern "C" void sub_827FF5D0(PPCContext& __restrict ctx, uint8_t* base) {
 }
 
 // The C runtime.
-// memcpy's forward copy (829E3C48) runs its own code: Any360's copy natives have a fault, fixed in a coming version.
+ANY360_XDK_BIND(829E3C48, CrtCopyForward)
 ANY360_XDK_BIND(829E55B0, CrtMemset)
 ANY360_XDK_BIND(829E3F18, CrtWcscpy)
 ANY360_XDK_BIND(829E3F38, CrtWcslen)
