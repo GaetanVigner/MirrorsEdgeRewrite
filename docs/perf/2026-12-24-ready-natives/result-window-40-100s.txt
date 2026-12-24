@@ -1,0 +1,18 @@
+before: 5 launches
+  mirrorsedge_003.log: 6 periods, FPS 116.8, median 9.12 ms, 10% low 98.0, 1% low 55.3, slowest 48.5 ms, private max 2987 MB
+  mirrorsedge_005.log: 6 periods, FPS 139.0, median 7.21 ms, 10% low 124.2, 1% low 76.7, slowest 29.0 ms, private max 2987 MB
+  mirrorsedge_007.log: 6 periods, FPS 140.2, median 7.13 ms, 10% low 125.3, 1% low 75.7, slowest 25.1 ms, private max 2987 MB
+  mirrorsedge_009.log: 6 periods, FPS 139.9, median 7.16 ms, 10% low 124.5, 1% low 73.1, slowest 28.5 ms, private max 2977 MB
+  mirrorsedge_011.log: 6 periods, FPS 138.7, median 7.21 ms, 10% low 123.1, 1% low 73.2, slowest 26.7 ms, private max 2988 MB
+  periods 30: FPS mean 134.9 (median 130.2, min 58.7, max 180.9); median ms mean 7.6 (median 7.6, min 5.5, max 14.6); 10% low mean 119.0 (median 118.2, min 31.6, max 166.9); 1% low mean 70.8 (median 65.8, min 24.8, max 124.9); private MB mean 2919.3 (median 2906.0, min 2878.0, max 2988.0)
+after: 5 launches
+  mirrorsedge_004.log: 6 periods, FPS 141.3, median 7.09 ms, 10% low 125.9, 1% low 72.9, slowest 27.2 ms, private max 2968 MB
+  mirrorsedge_006.log: 6 periods, FPS 137.9, median 7.29 ms, 10% low 123.6, 1% low 73.9, slowest 27.8 ms, private max 2974 MB
+  mirrorsedge_008.log: 6 periods, FPS 136.0, median 7.41 ms, 10% low 121.2, 1% low 72.4, slowest 29.9 ms, private max 2986 MB
+  mirrorsedge_010.log: 6 periods, FPS 139.9, median 7.18 ms, 10% low 124.8, 1% low 76.8, slowest 28.1 ms, private max 2987 MB
+  mirrorsedge_012.log: 6 periods, FPS 140.4, median 7.14 ms, 10% low 125.1, 1% low 80.2, slowest 40.1 ms, private max 2992 MB
+  periods 30: FPS mean 139.1 (median 131.8, min 110.1, max 182.2); median ms mean 7.2 (median 7.5, min 5.4, max 9.0); 10% low mean 124.1 (median 119.1, min 96.0, max 167.6); 1% low mean 75.2 (median 67.8, min 57.8, max 118.2); private MB mean 2918.2 (median 2910.5, min 2888.0, max 2992.0)
+after against before, periods (not independent: nested in launches): fps z +0.31, median z -0.19, p10 z +0.33, p1 z +1.24, slowest z -0.58, private z +0.29
+after against before, launch means (the test to quote): fps z +0.73, median z -0.31, p10 z +0.73, p1 z +0.52, slowest z +0.31, private z -0.21
+before: slowest frame of a 5-s period, median 20.4 ms, 90th percentile 29.0 ms
+after: slowest frame of a 5-s period, median 19.7 ms, 90th percentile 28.1 ms
