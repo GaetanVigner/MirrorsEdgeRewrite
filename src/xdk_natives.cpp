@@ -54,9 +54,9 @@ ANY360_XDK_BIND(829E9650, CrtStricmp)
 ANY360_XDK_BIND(829F4F48, CrtMbtowc)
 ANY360_XDK_BIND(829E8DD8, CrtIsnan)
 ANY360_XDK_BIND(829EE070, CrtGetExp)
-ANY360_XDK_BIND(829E8DB8, CrtFinite)
+ANY360_XDK_BIND(829E8DB8, CrtFinite)  // unverified (docs/NATIVES_TRACKING.md in Any360): verify pending
 
-// XAPI's last error (the thread's, through r13).
+// XAPI's last error (the thread's, through r13). Unverified: verify pending.
 ANY360_XDK_BIND(82A012C8, XapiGetLastError)
 ANY360_XDK_BIND(82A01278, XapiSetLastError)
 
