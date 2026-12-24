@@ -54,7 +54,6 @@ ANY360_XDK_BIND(829E9650, CrtStricmp)
 ANY360_XDK_BIND(829F4F48, CrtMbtowc)
 ANY360_XDK_BIND(829E8DD8, CrtIsnan)
 ANY360_XDK_BIND(829EE070, CrtGetExp)
-ANY360_XDK_BIND(829E7BC0, CrtStrchr)
 
 // The D3D runtime's render state setters, through the device fields of this title's layout (mode_control,
 // color_control, depth_control, depth_word, reset_index, wrapping, the blend words, state_dirty).
