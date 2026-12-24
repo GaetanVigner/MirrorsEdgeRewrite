@@ -15,7 +15,6 @@ set(MIRRORSEDGE_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
-    src/input_lock.cpp
     src/xdk_natives.cpp
     src/glyph_adapter.cpp
     src/frame_rate.cpp
@@ -37,6 +36,9 @@ add_subdirectory("${MIRRORSEDGE_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(mirrorsedge PRIVATE any360_host_rexglue)
 # The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
 any360_copy_glyphs(mirrorsedge)
+# The C runtime functions Any360 has natives for, found in the generated code by their instructions (Any360's
+# tools/xdk_crt.py) and bound at build time; memmove (829E67A0) runs its own code.
+any360_bind_xdk_crt(mirrorsedge "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 829E67A0)
 
 # -DMIRRORSEDGE_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.

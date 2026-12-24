@@ -55,6 +55,47 @@ ANY360_XDK_BIND(829F4F48, CrtMbtowc)
 ANY360_XDK_BIND(829E8DD8, CrtIsnan)
 ANY360_XDK_BIND(829EE070, CrtGetExp)
 
+// The D3D runtime's render state setters, through the device fields of this title's layout (mode_control,
+// color_control, depth_control, depth_word, reset_index, wrapping, the blend words, state_dirty).
+namespace {
+namespace xs = ::any360::host::rexglue::xdk::d3d_state;
+namespace xf = ::any360::xdk::d3d_fields;
+}  // namespace
+ANY360_XDK_BIND(82800338, D3dState<xs::CullMode>)
+ANY360_XDK_BIND(82800398, D3dState<xs::AlphaTestEnable>)
+ANY360_XDK_BIND(82800858, D3dState<xs::AlphaFunc>)
+ANY360_XDK_BIND(82800AA0, D3dState<xs::ZWriteEnable>)
+ANY360_XDK_BIND(828003D0, D3dState<xs::BlendEnable>)
+ANY360_XDK_BIND(82800760, D3dState<xs::SeparateAlphaBlend>)
+ANY360_XDK_BIND(82800368, D3dState<xs::Field<xf::kFillMode>>)
+ANY360_XDK_BIND(82800FB8, D3dState<xs::Field<xf::kMultiSampleAntiAlias>>)
+ANY360_XDK_BIND(82801900, D3dState<xs::Field<xf::kPrimitiveResetEnable>>)
+ANY360_XDK_BIND(82801930, D3dState<xs::Field<xf::kPrimitiveResetIndex>>)
+ANY360_XDK_BIND(82800AD0, D3dState<xs::Field<xf::kZFunc>>)
+ANY360_XDK_BIND(82800B48, D3dState<xs::Field<xf::kTwoSidedStencilMode>>)
+ANY360_XDK_BIND(82800B80, D3dState<xs::Field<xf::kStencilFunc>>)
+ANY360_XDK_BIND(82800BB0, D3dState<xs::Field<xf::kStencilFail>>)
+ANY360_XDK_BIND(82800C20, D3dState<xs::Field<xf::kStencilPass>>)
+ANY360_XDK_BIND(82800BE8, D3dState<xs::Field<xf::kStencilZFail>>)
+ANY360_XDK_BIND(82800C50, D3dState<xs::Field<xf::kCcwStencilFunc>>)
+ANY360_XDK_BIND(82800C80, D3dState<xs::Field<xf::kCcwStencilFail>>)
+ANY360_XDK_BIND(82800CF0, D3dState<xs::Field<xf::kCcwStencilPass>>)
+ANY360_XDK_BIND(82800CB8, D3dState<xs::Field<xf::kCcwStencilZFail>>)
+ANY360_XDK_BIND(82801958, D3dState<xs::Field<xf::kAlphaToMaskEnable>>)
+ANY360_XDK_BIND(82801988, D3dState<xs::Field<xf::kAlphaToMaskOffsets>>)
+ANY360_XDK_BIND(82801210, D3dState<xs::Field<xf::kWrap0>>)
+ANY360_XDK_BIND(82801320, D3dState<xs::Field<xf::kWrap7>>)
+ANY360_XDK_BIND(82801B10, D3dState<xs::Field<xf::kHiZControlBit3>>)
+ANY360_XDK_BIND(82801B40, D3dState<xs::Field<xf::kHiZControlBit2>>)
+ANY360_XDK_BIND(82801B70, D3dState<xs::Field<xf::kHiZControlBit5>>)
+ANY360_XDK_BIND(82801BA0, D3dState<xs::Field<xf::kHiZControlByte1>>)
+
+// XAudio's mix (xdk::XAudioMix): lock 0x8310CAC0, XMemSet sub_82B5E690 steps by the global 0x8307B628; vmaddfp fused
+// (Any360's tools/xaudio_bindings.py mirrorsedge). Its ramp sub_82824D10 has another form than the native's.
+ANY360_XDK_BIND_XAUDIO_MIX(82824990, 0x8310CAC0, 0x8307B628, kFused)
+// XAudio's I3DL2 reverb (xdk::XAudioI3dl2Reverb), build E; vmaddfp fused.
+ANY360_XDK_BIND_XAUDIO_I3DL2(82826620, kE, kFused)
+
 // The D3D runtime: resources' type and reference counts, the format block table, the shaders' link.
 ANY360_XDK_BIND(827FEC40, D3dState<::any360::host::rexglue::xdk::d3d_state::ResourceType>)
 ANY360_XDK_BIND(828106A0, D3dState<::any360::host::rexglue::xdk::d3d_state::FormatBlock>)
@@ -62,6 +103,7 @@ ANY360_XDK_BIND(82801570, D3dState<::any360::host::rexglue::xdk::d3d_state::View
 ANY360_XDK_BIND(82804DD0, D3dState<::any360::host::rexglue::xdk::d3d_state::DrawVerticesUp>)
 ANY360_XDK_BIND_WITH(82815D78, D3dDirtyWords, mirrorsedge_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(82806CE8, D3dBufferAppend)
+ANY360_XDK_BIND(82810C50, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureDimensions>)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
 MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
