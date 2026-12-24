@@ -11,8 +11,8 @@
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
-// The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's
-// titles/mirrorsedge/d3d_layout.json), set before the title's first D3D call.
+// The D3D device layout of this title's runtime (d3d_layout.h, made by the build from Any360's
+// titles/mirrorsedge/d3d_layout.json: any360_d3d_layout in CMakeLists.txt), set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(mirrorsedge_d3d::kLayout), true);
 
@@ -109,6 +109,10 @@ ANY360_XDK_BIND(82804DD0, D3dState<::any360::host::rexglue::xdk::d3d_state::Draw
 ANY360_XDK_BIND_WITH(82815D78, D3dDirtyWords, mirrorsedge_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(82806CE8, D3dBufferAppend)
 ANY360_XDK_BIND(82810C50, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureDimensions>)
+// SetTexture and the sampler filters (min, mag) on this layout (fn-handler's D1 check on Any360 0.1.1298).
+ANY360_XDK_BIND(828127E0, D3dState<::any360::host::rexglue::xdk::d3d_state::SetTexture>)
+ANY360_XDK_BIND(82801BF0, D3dState<::any360::host::rexglue::xdk::d3d_state::SamplerFilter<false>>)
+ANY360_XDK_BIND(82801D98, D3dState<::any360::host::rexglue::xdk::d3d_state::SamplerFilter<true>>)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
 MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
