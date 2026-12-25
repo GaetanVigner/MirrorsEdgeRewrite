@@ -86,6 +86,10 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
+
+## What still runs on ReXGlue
+
+Checked offline on 2026-12-25 against Any360 0.1.1452. 11 of the 275 imports still go to ReXGlue's runtime. Each has an implementation in `any360::sys` (`layer/sys/ppc/exports.cpp`), but neither `system_exports.inc` nor `ANY360_REXGLUE_GRAPHICS_EXPORTS` binds it. They are the display-mode and EDRAM video calls: `VdEnableDisableClockGating`, `VdGetCurrentDisplayGamma`, `VdGetCurrentDisplayInformation`, `VdIsHSIOTrainingSucceeded`, `VdPersistDisplay`, `VdQueryVideoFlags`, `VdQueryVideoMode`, `VdRetrainEDRAM`, `VdRetrainEDRAMWorker`, `VdSetDisplayMode`, `XGetVideoMode`. They move once Any360's opt-in binding for them lands. No import is missing from Any360, and none of the remaining ones is online-only: the network and Xbox Live calls the game imports are bound, and Any360 stubs them. The runtime's own base also stays on ReXGlue: the recompiled code's context and memory, its startup, logging and options.
 <!-- title_readme:built-on begin 3f626d58 -->
 ## Built on
 
