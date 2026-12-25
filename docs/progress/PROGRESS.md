@@ -1,6 +1,6 @@
 # Mirror's Edge: rewrite progress
 
-Generated on 2026-12-15 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.824 (781573ef). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-25 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.1224 (42005da4). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -8,29 +8,29 @@ Generated on 2026-12-15 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
-| System calls on `any360::sys` | 275 | 275 | 100% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel): the 272 system calls the title imports are all native |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
+| System calls on `any360::sys` | 261 | 275 | 95% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU); the first level is playable through `any360::gfx`: its depth pre-pass, predicated tiling, shadow maps and HDR lighting drawn right |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 42,997 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 23 | 6,004 | 0.4% | replaced as units, not decompiled |
-| Middleware functions (third-party physics, AI, scripting, video) | - | 4,831 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 625 | 3,276,176 | 0.02% | PowerPC instructions of the original |
+| Game functions rewritten in C++ | 0 | 42,828 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 58 | 6,066 | 1.0% | replaced as units, not decompiled |
+| Middleware functions (third-party physics, AI, scripting, video) | - | 4,938 | - | kept recompiled or relinked from the vendor's library, not rewritten |
+| Instructions of rewritten functions | 2,714 | 3,276,176 | 0.08% | PowerPC instructions of the original |
 
 ## System calls
 
-The 275 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **ready**: native in Any360, not switched on in this title yet. **runtime**: ReXGlue's runtime. **stub**: a stub in every runtime. **missing**: provided by nothing.
+The 275 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **ready**: native in Any360, not switched on in this title yet. **unbound**: native in Any360, bound by nothing yet: ReXGlue's runtime answers it. **runtime**: ReXGlue's runtime, not in Any360. **stub**: a stub in every runtime. **missing**: provided by nothing.
 
-| Group | any360 | ready | runtime | stub | missing | Total |
-|---|---|---|---|---|---|---|
-| stateless | 37 | 0 | 0 | 0 | 0 | 37 |
-| files | 26 | 0 | 0 | 0 | 0 | 26 |
-| objects | 23 | 0 | 0 | 0 | 0 | 23 |
-| threads | 31 | 0 | 0 | 0 | 0 | 31 |
-| memory | 18 | 0 | 0 | 0 | 0 | 18 |
-| xam | 108 | 0 | 0 | 0 | 0 | 108 |
-| input | 3 | 0 | 0 | 0 | 0 | 3 |
-| audio | 8 | 0 | 0 | 0 | 0 | 8 |
-| video | 21 | 0 | 0 | 0 | 0 | 21 |
+| Group | any360 | ready | unbound | runtime | stub | missing | Total |
+|---|---|---|---|---|---|---|---|
+| stateless | 37 | 0 | 0 | 0 | 0 | 0 | 37 |
+| files | 26 | 0 | 0 | 0 | 0 | 0 | 26 |
+| objects | 23 | 0 | 0 | 0 | 0 | 0 | 23 |
+| threads | 31 | 0 | 0 | 0 | 0 | 0 | 31 |
+| memory | 18 | 0 | 0 | 0 | 0 | 0 | 18 |
+| xam | 105 | 0 | 0 | 0 | 3 | 0 | 108 |
+| input | 3 | 0 | 0 | 0 | 0 | 0 | 3 |
+| audio | 8 | 0 | 0 | 0 | 0 | 0 | 8 |
+| video | 10 | 0 | 11 | 0 | 0 | 0 | 21 |
 
 <details><summary>Every call</summary>
 
@@ -188,7 +188,7 @@ The 275 kernel and XAM functions the title imports, by the group a title switche
 | xam | xam | `NetDll_XNetCreateKey` | any360 |
 | xam | xam | `NetDll_XNetDnsLookup` | any360 |
 | xam | xam | `NetDll_XNetDnsRelease` | any360 |
-| xam | xam | `NetDll_XNetGetConnectStatus` | any360 |
+| xam | xam | `NetDll_XNetGetConnectStatus` | stub |
 | xam | xam | `NetDll_XNetGetEthernetLinkStatus` | any360 |
 | xam | xam | `NetDll_XNetGetTitleXnAddr` | any360 |
 | xam | xam | `NetDll_XNetInAddrToXnAddr` | any360 |
@@ -197,10 +197,10 @@ The 275 kernel and XAM functions the title imports, by the group a title switche
 | xam | xam | `NetDll_XNetQosRelease` | any360 |
 | xam | xam | `NetDll_XNetQosServiceLookup` | any360 |
 | xam | xam | `NetDll_XNetRandom` | any360 |
-| xam | xam | `NetDll_XNetRegisterKey` | any360 |
+| xam | xam | `NetDll_XNetRegisterKey` | stub |
 | xam | xam | `NetDll_XNetServerToInAddr` | any360 |
 | xam | xam | `NetDll_XNetStartup` | any360 |
-| xam | xam | `NetDll_XNetUnregisterKey` | any360 |
+| xam | xam | `NetDll_XNetUnregisterKey` | stub |
 | xam | xam | `NetDll_XNetXnAddrToInAddr` | any360 |
 | xam | xam | `NetDll_accept` | any360 |
 | xam | xam | `NetDll_bind` | any360 |
@@ -291,26 +291,26 @@ The 275 kernel and XAM functions the title imports, by the group a title switche
 | audio | xboxkrnl | `XMACreateContext` | any360 |
 | audio | xboxkrnl | `XMAReleaseContext` | any360 |
 | video | xboxkrnl | `VdCallGraphicsNotificationRoutines` | any360 |
-| video | xboxkrnl | `VdEnableDisableClockGating` | any360 |
+| video | xboxkrnl | `VdEnableDisableClockGating` | unbound |
 | video | xboxkrnl | `VdEnableRingBufferRPtrWriteBack` | any360 |
-| video | xboxkrnl | `VdGetCurrentDisplayGamma` | any360 |
-| video | xboxkrnl | `VdGetCurrentDisplayInformation` | any360 |
+| video | xboxkrnl | `VdGetCurrentDisplayGamma` | unbound |
+| video | xboxkrnl | `VdGetCurrentDisplayInformation` | unbound |
 | video | xboxkrnl | `VdGetSystemCommandBuffer` | any360 |
 | video | xboxkrnl | `VdInitializeEngines` | any360 |
 | video | xboxkrnl | `VdInitializeRingBuffer` | any360 |
 | video | xboxkrnl | `VdInitializeScalerCommandBuffer` | any360 |
-| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | any360 |
-| video | xboxkrnl | `VdPersistDisplay` | any360 |
-| video | xboxkrnl | `VdQueryVideoFlags` | any360 |
-| video | xboxkrnl | `VdQueryVideoMode` | any360 |
-| video | xboxkrnl | `VdRetrainEDRAM` | any360 |
-| video | xboxkrnl | `VdRetrainEDRAMWorker` | any360 |
-| video | xboxkrnl | `VdSetDisplayMode` | any360 |
+| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | unbound |
+| video | xboxkrnl | `VdPersistDisplay` | unbound |
+| video | xboxkrnl | `VdQueryVideoFlags` | unbound |
+| video | xboxkrnl | `VdQueryVideoMode` | unbound |
+| video | xboxkrnl | `VdRetrainEDRAM` | unbound |
+| video | xboxkrnl | `VdRetrainEDRAMWorker` | unbound |
+| video | xboxkrnl | `VdSetDisplayMode` | unbound |
 | video | xboxkrnl | `VdSetGraphicsInterruptCallback` | any360 |
 | video | xboxkrnl | `VdSetSystemCommandBufferGpuIdentifierAddress` | any360 |
 | video | xboxkrnl | `VdShutdownEngines` | any360 |
 | video | xboxkrnl | `VdSwap` | any360 |
-| video | xam | `XGetVideoMode` | any360 |
+| video | xam | `XGetVideoMode` | unbound |
 
 </details>
 
@@ -328,7 +328,7 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 42 | 0 | 42 |
+| texture formats | 42 | 1 | 43 |
 | vertex formats | 15 | 0 | 15 |
 
 ## Game code
@@ -343,34 +343,69 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | code 825xxxxx | game | 3,842 | 259,962 | 0 | 0 | 3,842 | 0% |
 | code 826xxxxx | game | 4,122 | 259,913 | 0 | 0 | 4,122 | 0% |
 | code 823xxxxx | game | 4,236 | 259,859 | 0 | 0 | 4,236 | 0% |
-| code 827xxxxx | game | 3,185 | 257,976 | 0 | 0 | 3,185 | 0% |
+| code 827xxxxx | game | 3,151 | 251,341 | 0 | 0 | 3,151 | 0% |
 | code 829xxxxx | game | 8,454 | 228,343 | 0 | 0 | 8,454 | 0% |
 | code 822xxxxx | game | 3,816 | 210,738 | 0 | 0 | 3,816 | 0% |
 | code 828xxxxx | game | 5,234 | 206,296 | 0 | 0 | 5,234 | 0% |
 | code 82Axxxxx | game | 1,545 | 106,729 | 0 | 0 | 1,545 | 0% |
-| code 82Exxxxx | game | 4,670 | 96,743 | 0 | 0 | 4,670 | 0% |
-| XDK D3D runtime | library | 538 | 34,277 | 9 | 0 | 529 | 1.7% |
+| code 82Exxxxx | game | 4,563 | 81,438 | 0 | 0 | 4,563 | 0% |
+| XDK D3D runtime | library | 538 | 34,277 | 39 | 0 | 499 | 7.2% |
 | code 82Dxxxxx | game | 142 | 31,471 | 0 | 0 | 142 | 0% |
-| C runtime (CRT) | library | 389 | 21,853 | 14 | 0 | 375 | 3.6% |
-| code 82Bxxxxx | game | 299 | 21,802 | 0 | 0 | 299 | 0% |
+| C runtime (CRT) | library | 389 | 21,853 | 15 | 0 | 374 | 3.9% |
 | XDK Xbox Live and voice (XOnline, XHV) | library | 333 | 20,808 | 0 | 0 | 333 | 0% |
-| XDK audio (XAudio, XMA) | library | 331 | 19,221 | 0 | 0 | 331 | 0% |
-| XAPI (Win32 layer over the kernel and XAM) | library | 195 | 8,410 | 0 | 0 | 195 | 0% |
+| XDK audio (XAudio, XMA) | library | 331 | 19,221 | 2 | 0 | 329 | 0.6% |
+| code 82Bxxxxx | game | 271 | 16,839 | 0 | 0 | 271 | 0% |
+| Bink video | middleware | 107 | 15,305 | 0 | 0 | 107 | 0% |
+| XAPI (Win32 layer over the kernel and XAM) | library | 195 | 8,410 | 2 | 0 | 193 | 1.0% |
 | libpng 1.0.5 and zlib 1.1.4 | library | 84 | 6,713 | 0 | 0 | 84 | 0% |
+| zlib 1.2.3 | library | 34 | 6,635 | 0 | 0 | 34 | 0% |
+| zlib 1.1.x | library | 28 | 4,963 | 0 | 0 | 28 | 0% |
 
-<details><summary>The 23 rewritten functions</summary>
+<details><summary>The 58 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
 | `827FEAE0` | XDK D3D runtime | 29 | `ResourceAddRefOrOriginal` | xdk_natives.cpp |
 | `827FEB58` | XDK D3D runtime | 32 | `ResourceReleaseOrOriginal` | xdk_natives.cpp |
 | `827FEC40` | XDK D3D runtime | 35 | `D3dState` | xdk_natives.cpp |
+| `827FF5D0` | XDK D3D runtime | 45 | `D3dGpuWaitStep` | xdk_natives.cpp |
+| `82800338` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800368` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800398` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `828003D0` | XDK D3D runtime | 32 | `D3dState` | xdk_natives.cpp |
+| `82800760` | XDK D3D runtime | 33 | `D3dState` | xdk_natives.cpp |
+| `82800858` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800AA0` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800AD0` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800B48` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800B80` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800BB0` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800BE8` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800C20` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800C50` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800C80` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800CB8` | XDK D3D runtime | 9 | `D3dState` | xdk_natives.cpp |
+| `82800CF0` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82800FB8` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801210` | XDK D3D runtime | 8 | `D3dState` | xdk_natives.cpp |
+| `82801320` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
 | `82801570` | XDK D3D runtime | 16 | `D3dState` | xdk_natives.cpp |
+| `82801900` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801930` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801958` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801988` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801B10` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801B40` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801B70` | XDK D3D runtime | 7 | `D3dState` | xdk_natives.cpp |
+| `82801BA0` | XDK D3D runtime | 5 | `D3dState` | xdk_natives.cpp |
 | `82804DD0` | XDK D3D runtime | 18 | `D3dState` | xdk_natives.cpp |
 | `82806CE8` | XDK D3D runtime | 33 | `D3dBufferAppend` | xdk_natives.cpp |
 | `828106A0` | XDK D3D runtime | 38 | `D3dState` | xdk_natives.cpp |
+| `82810C50` | XDK D3D runtime | 38 | `D3dState` | xdk_natives.cpp |
 | `82815D78` | XDK D3D runtime | 48 | `D3dDirtyWords` | xdk_natives.cpp |
 | `82816A00` | XDK D3D runtime | 80 | `LinkShadersOrOriginal` | xdk_natives.cpp |
+| `82824990` | XDK audio (XAudio, XMA) | 223 | `ANY360_XDK_BIND_XAUDIO_MIX` | xdk_natives.cpp |
+| `82826620` | XDK audio (XAudio, XMA) | 1501 | `ANY360_XDK_BIND_XAUDIO_I3DL2` | xdk_natives.cpp |
 | `829E3C48` | C runtime (CRT) | 42 | `CrtCopyForward` | xdk_natives.cpp |
 | `829E3F18` | C runtime (CRT) | 8 | `CrtWcscpy` | xdk_natives.cpp |
 | `829E3F38` | C runtime (CRT) | 9 | `CrtWcslen` | xdk_natives.cpp |
@@ -380,11 +415,14 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | `829E7000` | C runtime (CRT) | 31 | `CrtStrstr` | xdk_natives.cpp |
 | `829E7E60` | C runtime (CRT) | 19 | `CrtStrncmp` | xdk_natives.cpp |
 | `829E8940` | C runtime (CRT) | 23 | `CrtWcsncpy` | xdk_natives.cpp |
+| `829E8DB8` | C runtime (CRT) | 8 | `CrtFinite` | xdk_natives.cpp |
 | `829E8DD8` | C runtime (CRT) | 17 | `CrtIsnan` | xdk_natives.cpp |
 | `829E9650` | C runtime (CRT) | 21 | `CrtStricmp` | xdk_natives.cpp |
 | `829EE070` | C runtime (CRT) | 6 | `CrtGetExp` | xdk_natives.cpp |
 | `829F40C0` | C runtime (CRT) | 22 | `CrtStrrchr` | xdk_natives.cpp |
 | `829F4F48` | C runtime (CRT) | 18 | `CrtMbtowc` | xdk_natives.cpp |
+| `82A01278` | XAPI (Win32 layer over the kernel and XAM) | 6 | `XapiSetLastError` | xdk_natives.cpp |
+| `82A012C8` | XAPI (Win32 layer over the kernel and XAM) | 8 | `XapiGetLastError` | xdk_natives.cpp |
 
 </details>
 
