@@ -115,7 +115,9 @@ ANY360_XDK_BIND(82801BF0, D3dState<::any360::host::rexglue::xdk::d3d_state::Samp
 ANY360_XDK_BIND(82801D98, D3dState<::any360::host::rexglue::xdk::d3d_state::SamplerFilter<true>>)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
-MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
+// LinkShaders in this build's form (Any360 0.1.1476, tools/d3d_link_shaders.py): arguments from r3, no test of byte +8
+// (the default form returned at once when its low 3 bits are 7, this build links: 329 of 3000 different on 0.1.1391).
+ANY360_D3D_BIND(82816A00, LinkShadersWith<3, ::any360::host::rexglue::d3d_draw::kNoLinkByteUnread, 20, 9>)
 
 // DrawVerticesUP's BeginVertices and its copy of the vertices (the CRT's memcpy).
 extern "C" void sub_82804938(PPCContext& __restrict ctx, uint8_t* base);
@@ -144,7 +146,8 @@ ANY360_D3D_CASE(resource_type, "D3DResource GetType", __imp__sub_827FEC40, State
 ANY360_D3D_CASE(format_block, "Format block", __imp__sub_828106A0, State<xs::FormatBlock, cs::FormatBlocks>);
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_827FEAE0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_827FEB58, state::ResourceRefCountCase<true>);
-ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00, state::ShaderLink);
+ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00,
+                state::ShaderLinkWith<3, ::any360::host::rexglue::d3d_draw::kNoLinkByteUnread, 20, 9>);
 ANY360_D3D_CASE(viewport_enable, "ViewportEnable", __imp__sub_82801570, State<xs::ViewportEnable, cs::ViewportEnable>);
 ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_82804DD0, State<xs::DrawVerticesUp, cs::DrawUps>);
 ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_82815D78, DirtyUpload<48, true>);
