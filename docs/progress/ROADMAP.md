@@ -1,10 +1,27 @@
 # Mirror's Edge: roadmap
 
-Generated on 2026-12-15 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-All 275 imports run on `any360::sys` (all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel): the 272 system calls the title imports are all native).
+261 of 275 imports run on `any360::sys`; 14 do not yet.
+
+| Group | Calls to switch | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|
+| xam | 3 | 0 | 0 | 3 |
+| video | 11 | 0 | 11 | 0 |
+
+<details><summary>xam: 3 calls</summary>
+
+`NetDll_XNetGetConnectStatus` (stub) `NetDll_XNetRegisterKey` (stub) `NetDll_XNetUnregisterKey` (stub)
+
+</details>
+
+<details><summary>video: 11 calls</summary>
+
+`VdEnableDisableClockGating` (unbound) `VdGetCurrentDisplayGamma` (unbound) `VdGetCurrentDisplayInformation` (unbound) `VdIsHSIOTrainingSucceeded` (unbound) `VdPersistDisplay` (unbound) `VdQueryVideoFlags` (unbound) `VdQueryVideoMode` (unbound) `VdRetrainEDRAM` (unbound) `VdRetrainEDRAMWorker` (unbound) `VdSetDisplayMode` (unbound) `XGetVideoMode` (unbound)
+
+</details>
 
 ## 2. Graphics on any360::gfx
 
@@ -13,10 +30,11 @@ The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXG
 - Occlusion queries are answered with a fixed count (`--any360_gpu_occlusion_counts=false`, every object visible, as ReXGlue does): with real counts the game's culling makes small models (air conditioners, vents) flicker; the cause is not found yet.
 - Frame rate: the game's 30 FPS is not reached everywhere yet.
 
-GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
+| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 
@@ -38,36 +56,39 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
 | XDK D3DX and XGraphics (shader compiler) | 4,134 | 501,612 | 0 | 0 | 4,134 |
-| XDK D3D runtime | 538 | 34,277 | 9 | 0 | 529 |
-| C runtime (CRT) | 389 | 21,853 | 14 | 0 | 375 |
+| XDK D3D runtime | 538 | 34,277 | 39 | 0 | 499 |
+| C runtime (CRT) | 389 | 21,853 | 15 | 0 | 374 |
 | XDK Xbox Live and voice (XOnline, XHV) | 333 | 20,808 | 0 | 0 | 333 |
-| XDK audio (XAudio, XMA) | 331 | 19,221 | 0 | 0 | 331 |
-| XAPI (Win32 layer over the kernel and XAM) | 195 | 8,410 | 0 | 0 | 195 |
+| XDK audio (XAudio, XMA) | 331 | 19,221 | 2 | 0 | 329 |
+| XAPI (Win32 layer over the kernel and XAM) | 195 | 8,410 | 2 | 0 | 193 |
 | libpng 1.0.5 and zlib 1.1.4 | 84 | 6,713 | 0 | 0 | 84 |
+| zlib 1.2.3 | 34 | 6,635 | 0 | 0 | 34 |
+| zlib 1.1.x | 28 | 4,963 | 0 | 0 | 28 |
 
 Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
 
 | Middleware | Functions | Instructions |
 |---|---|---|
 | PhysX (NVIDIA physics) | 4,831 | 462,575 |
+| Bink video | 107 | 15,305 |
 
 ## 5. Game code as portable C++
 
-42,997 of 42,997 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+42,828 of 42,828 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
 | code 829xxxxx | 8,454 | 228,343 | 0 | 0 |
 | code 828xxxxx | 5,234 | 206,296 | 0 | 0 |
-| code 82Exxxxx | 4,670 | 96,743 | 0 | 0 |
+| code 82Exxxxx | 4,563 | 81,438 | 0 | 0 |
 | code 823xxxxx | 4,236 | 259,859 | 0 | 0 |
 | code 826xxxxx | 4,122 | 259,913 | 0 | 0 |
 | code 825xxxxx | 3,842 | 259,962 | 0 | 0 |
 | code 822xxxxx | 3,816 | 210,738 | 0 | 0 |
 | code 824xxxxx | 3,452 | 260,875 | 0 | 0 |
-| code 827xxxxx | 3,185 | 257,976 | 0 | 0 |
+| code 827xxxxx | 3,151 | 251,341 | 0 | 0 |
 | code 82Axxxxx | 1,545 | 106,729 | 0 | 0 |
-| code 82Bxxxxx | 299 | 21,802 | 0 | 0 |
+| code 82Bxxxxx | 271 | 16,839 | 0 | 0 |
 | code 82Dxxxxx | 142 | 31,471 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).

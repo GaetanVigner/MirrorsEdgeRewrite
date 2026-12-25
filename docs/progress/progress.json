@@ -1,39 +1,40 @@
 {
  "title": "Mirror's Edge",
- "date": "2026-12-15",
- "any360": "0.1.824 (781573ef)",
+ "date": "2026-12-25",
+ "any360": "0.1.1224 (42005da4)",
  "system_calls": {
   "total": 275,
-  "any360": 275,
+  "any360": 261,
   "ready": 0,
+  "unbound": 11,
   "runtime": 0,
-  "stub": 0,
+  "stub": 3,
   "missing": 0
  },
  "gpu_units": {
-  "total": 285,
+  "total": 286,
   "native": 285,
   "bound": true
  },
  "functions": {
   "total": 53832,
-  "native": 23,
+  "native": 58,
   "verified": 0,
-  "library": 5981,
-  "middleware": 4831,
-  "recompiled": 42997
+  "library": 6008,
+  "middleware": 4938,
+  "recompiled": 42828
  },
  "game_functions": {
-  "total": 42997,
+  "total": 42828,
   "native": 0,
   "verified": 0
  },
  "instructions": {
   "total": 3276176,
-  "native": 625,
+  "native": 2714,
   "verified": 0,
-  "library": 612269,
-  "middleware": 462575,
-  "recompiled": 2200707
+  "library": 621778,
+  "middleware": 477880,
+  "recompiled": 2173804
  }
 }
