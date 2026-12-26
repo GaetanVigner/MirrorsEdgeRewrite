@@ -42,10 +42,12 @@ extern "C" void sub_8254F5E0(PPCContext& __restrict ctx, uint8_t* base) {
 // call of the pawn's velocity update (sub_828D0518: the pawn in r3, the time step in f1), which clears the flag. At 60
 // FPS that call's step is 8.5 to 9 ms (+50 speed); at 120 FPS it is what is left of the landing's frame, 1 to 8.3 ms
 // (+7 to +48), and jumps in a row lose their pace. Above the game's own limit a push cut short is finished in the
-// following updates: the flag set for the time missing, the rest of the step as the game has it.
+// following updates: the flag set for the time missing, the rest of the step as the game has it. A
+// push is finished on the ground only: what is left of it is dropped when she leaves it.
 extern "C" void __imp__sub_828D0518(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void sub_828D0518(PPCContext& __restrict ctx, uint8_t* base) {
   constexpr uint32_t kFlags = 1052, kForceMaxAccel = 0x40000;  // TdPawn, bForceMaxAccelOneFrame
+  constexpr uint32_t kPhysics = 0x68, kWalking = 1;            // Actor.Physics, PHYS_Walking
   constexpr double kPushSeconds = 1.0 / 120, kLeast = 0.0001;
   const int limit = REXCVAR_GET(mirrorsedge_frame_rate);
   if (limit < 0 || (limit > 0 && limit <= 62)) {
@@ -55,14 +57,16 @@ extern "C" void sub_828D0518(PPCContext& __restrict ctx, uint8_t* base) {
   static thread_local std::unordered_map<uint32_t, double> missing;  // pawn -> the push time still owed
   const uint32_t pawn = ctx.r3.u32;
   const double step = ctx.f1.f64;
+  const bool walking = base[pawn + kPhysics] == kWalking;
   if (Load(base, pawn + kFlags) & kForceMaxAccel) {  // a landing's own push
     missing.erase(pawn);
-    if (kPushSeconds - step > kLeast) missing[pawn] = kPushSeconds - step;
+    if (walking && kPushSeconds - step > kLeast) missing[pawn] = kPushSeconds - step;
     __imp__sub_828D0518(ctx, base);
     return;
   }
   const auto owed = missing.find(pawn);
-  if (owed == missing.end()) {
+  if (owed == missing.end() || !walking) {
+    if (owed != missing.end()) missing.erase(owed);
     __imp__sub_828D0518(ctx, base);
     return;
   }
@@ -80,7 +84,11 @@ extern "C" void sub_828D0518(PPCContext& __restrict ctx, uint8_t* base) {
   std::memcpy(acceleration, base + pawn + 0x10C, sizeof acceleration);
   ctx.f1.f64 = double(float(push));
   __imp__sub_828D0518(ctx, base);
+  // The arguments again, but not fpscr: it mirrors the host's MXCSR, which the call may have changed, and an older copy
+  // would make the next flush mode switch skip its write.
+  const auto fpscr = ctx.fpscr;
   ctx = call;
+  ctx.fpscr = fpscr;
   std::memcpy(base + pawn + 0x10C, acceleration, sizeof acceleration);
   ctx.f1.f64 = double(float(step - push));
   __imp__sub_828D0518(ctx, base);
