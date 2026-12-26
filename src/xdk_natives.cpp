@@ -11,8 +11,8 @@
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
-// The D3D device layout of this title's runtime (src/d3d_layout.h, generated from Any360's
-// titles/mirrorsedge/d3d_layout.json), set before the title's first D3D call.
+// The D3D device layout of this title's runtime (d3d_layout.h, made by the build from Any360's
+// titles/mirrorsedge/d3d_layout.json: any360_d3d_layout in CMakeLists.txt), set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(mirrorsedge_d3d::kLayout), true);
 
@@ -109,9 +109,15 @@ ANY360_XDK_BIND(82804DD0, D3dState<::any360::host::rexglue::xdk::d3d_state::Draw
 ANY360_XDK_BIND_WITH(82815D78, D3dDirtyWords, mirrorsedge_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(82806CE8, D3dBufferAppend)
 ANY360_XDK_BIND(82810C50, D3dState<::any360::host::rexglue::xdk::d3d_state::TextureDimensions>)
+// SetTexture and the sampler filters (min, mag) on this layout (fn-handler's D1 check on Any360 0.1.1298).
+ANY360_XDK_BIND(828127E0, D3dState<::any360::host::rexglue::xdk::d3d_state::SetTexture>)
+ANY360_XDK_BIND(82801BF0, D3dState<::any360::host::rexglue::xdk::d3d_state::SamplerFilter<false>>)
+ANY360_XDK_BIND(82801D98, D3dState<::any360::host::rexglue::xdk::d3d_state::SamplerFilter<true>>)
 MIRRORSEDGE_BIND_D3D(827FEAE0, ResourceAddRefOrOriginal)
 MIRRORSEDGE_BIND_D3D(827FEB58, ResourceReleaseOrOriginal)
-MIRRORSEDGE_BIND_D3D(82816A00, LinkShadersOrOriginal)
+// LinkShaders in this build's form (Any360 0.1.1476, tools/d3d_link_shaders.py): arguments from r3, no test of byte +8
+// (the default form returned at once when its low 3 bits are 7, this build links: 329 of 3000 different on 0.1.1391).
+ANY360_D3D_BIND(82816A00, LinkShadersWith<3, ::any360::host::rexglue::d3d_draw::kNoLinkByteUnread, 20, 9>)
 
 // DrawVerticesUP's BeginVertices and its copy of the vertices (the CRT's memcpy).
 extern "C" void sub_82804938(PPCContext& __restrict ctx, uint8_t* base);
@@ -140,60 +146,10 @@ ANY360_D3D_CASE(resource_type, "D3DResource GetType", __imp__sub_827FEC40, State
 ANY360_D3D_CASE(format_block, "Format block", __imp__sub_828106A0, State<xs::FormatBlock, cs::FormatBlocks>);
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_827FEAE0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_827FEB58, state::ResourceRefCountCase<true>);
-ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00, state::ShaderLink);
+ANY360_D3D_CASE(shader_link, "shader link", __imp__sub_82816A00,
+                state::ShaderLinkWith<3, ::any360::host::rexglue::d3d_draw::kNoLinkByteUnread, 20, 9>);
 ANY360_D3D_CASE(viewport_enable, "ViewportEnable", __imp__sub_82801570, State<xs::ViewportEnable, cs::ViewportEnable>);
 ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_82804DD0, State<xs::DrawVerticesUp, cs::DrawUps>);
 ANY360_D3D_CASE(dirty_words, "dirty words", __imp__sub_82815D78, DirtyUpload<48, true>);
-
-// The recording buffer's append (xdk::D3dBufferAppend, 82806CE8): r3 the buffer {+0 data, +4 used, +8 capacity,
-// +12 most used, +16 error}, r4 the source (0: nothing to copy), r5 the bytes. All of it in the case's scratch, the
-// buffer, the destination and the source apart (the replacement declines overlaps): copies that fit, a capacity of 0
-// (counting only), one exactly full, one a byte short (the error), no source; r3 compared.
-namespace any360::host::rexglue::d3d {
-struct MirrorsEdgeBufferAppend {
-  static bool Native(PPCContext& ctx, uint8_t*) {
-    uint32_t r3;
-    if (!any360::xdk::D3dBufferAppend(SelfTestMemory(), ctx.r3.u32, ctx.r4.u32, ctx.r5.u32, r3)) return false;
-    ctx.r3.u64 = r3;
-    return true;
-  }
-  static void Setup(CallSetup& s, PPCContext& ctx) {
-    std::mt19937_64& rng = *s.rng;
-    const uint32_t buffer = s.scratch + 0x40 + 4 * uint32_t(rng() % 16);
-    const uint32_t data = s.scratch + 0x1000 + uint32_t(rng() % 16);
-    const uint32_t used = rng() % 4 == 0 ? 0 : uint32_t(rng() % 0x10000);
-    uint32_t bytes = 0;
-    switch (rng() % 4) {
-      case 0: bytes = uint32_t(rng() % 16); break;
-      case 1: bytes = uint32_t(rng() % 256); break;
-      case 2: bytes = uint32_t(rng() % 4096); break;
-      default: bytes = uint32_t(rng() % 0x8000); break;
-    }
-    uint32_t capacity = 0;
-    switch (rng() % 6) {
-      case 0: capacity = 0; break;
-      case 1: capacity = used + bytes; break;
-      case 2: capacity = used + bytes ? used + bytes - 1 : 0; break;
-      case 3: capacity = uint32_t(rng() % 0x20000); break;
-      default: capacity = 0x20000; break;
-    }
-    uint32_t most = 0;
-    switch (rng() % 3) {
-      case 0: most = used; break;
-      case 1: most = used + bytes + uint32_t(rng() % 64); break;
-      default: most = uint32_t(rng() % 0x20000); break;
-    }
-    Put32(s, buffer + 0, data);
-    Put32(s, buffer + 4, used);
-    Put32(s, buffer + 8, capacity);
-    Put32(s, buffer + 12, most);
-    Put32(s, buffer + 16, rng() % 2 ? 0 : uint32_t(rng()));
-    ctx.r3.u64 = buffer;
-    ctx.r4.u64 = rng() % 8 == 0 ? 0 : s.scratch + 0x20000 + uint32_t(rng() % 0x1000);
-    ctx.r5.u64 = bytes;
-  }
-  static constexpr const char* (*Differs)(const PPCContext&, const PPCContext&) = nullptr;
-};
-}  // namespace any360::host::rexglue::d3d
 extern "C" void __imp__sub_82806CE8(PPCContext& __restrict ctx, uint8_t* base);
-ANY360_D3D_CASE(buffer_append, "buffer append", __imp__sub_82806CE8, MirrorsEdgeBufferAppend);
+ANY360_D3D_CASE(buffer_append, "buffer append", __imp__sub_82806CE8, state::BufferAppend);

@@ -39,6 +39,8 @@ any360_copy_glyphs(mirrorsedge)
 # The C runtime functions Any360 has natives for, found in the generated code by their instructions (Any360's
 # tools/xdk_crt.py) and bound at build time.
 any360_bind_xdk_crt(mirrorsedge "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# The D3D device layout (d3d_layout.h), made from Any360's titles/mirrorsedge/d3d_layout.json and the generated code.
+any360_d3d_layout(mirrorsedge mirrorsedge "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 
 # -DMIRRORSEDGE_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
