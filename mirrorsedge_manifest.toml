@@ -9,3 +9,7 @@ game_root = "game"
 file_path = "game/default.xex"
 out_directory_path = "generated/default"
 includes = ["config/overrides.toml", "config/discovered-functions.toml"]
+# CRT setjmp/longjmp (fn-handler, Any360 BLOCKERS "setjmp"): without them the recompiled longjmp moves the guest's
+# registers and leaves the host's stack where it is (Black Ops crashed so on its fatal-error path).
+setjmp_address = 0x82B5C120
+longjmp_address = 0x82B5BE00
